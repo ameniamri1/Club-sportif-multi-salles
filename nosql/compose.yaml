@@ -1,0 +1,37 @@
+name: groupe08-nosql
+
+# Laboratoire local : aucun port hôte, accès par docker exec uniquement.
+# Chaque replica set possède un seul membre : aucune haute disponibilité.
+services:
+  config:
+    image: mongo:8.0
+    container_name: g08-mongo-config
+    command: [mongod, --configsvr, --replSet, g08-config, --bind_ip_all, --port, '27017', --wiredTigerCacheSizeGB, '0.25']
+    mem_limit: 512m
+    volumes:
+      - config:/data/db
+  shard1:
+    image: mongo:8.0
+    container_name: g08-mongo-shard1
+    command: [mongod, --shardsvr, --replSet, g08-shard1, --bind_ip_all, --port, '27017', --wiredTigerCacheSizeGB, '0.25']
+    mem_limit: 512m
+    volumes:
+      - shard1:/data/db
+  shard2:
+    image: mongo:8.0
+    container_name: g08-mongo-shard2
+    command: [mongod, --shardsvr, --replSet, g08-shard2, --bind_ip_all, --port, '27017', --wiredTigerCacheSizeGB, '0.25']
+    mem_limit: 512m
+    volumes:
+      - shard2:/data/db
+  routeur:
+    image: mongo:8.0
+    container_name: g08-mongos
+    command: [mongos, --configdb, 'g08-config/config:27017', --bind_ip_all, --port, '27017']
+    mem_limit: 384m
+    depends_on: [config, shard1, shard2]
+
+volumes:
+  config:
+  shard1:
+  shard2:

@@ -1,5 +1,10 @@
 # Club sportif multi-salles
 
+Les scripts MongoDB de L6 sont décrits dans le [guide MongoDB](docs/L6_distribution/guide_mongodb.md).
+Les 28 571 cours ont été chargés sur deux shards, avec vérification du contenu et
+panne/reprise testée. Voir le [bilan du sharding](docs/L6_distribution/mongodb_sharding.md).
+La fragmentation Oracle et la contrainte supplémentaire du groupe restent à compléter.
+
 Projet Data Storage Systems — groupe 08.
 
 Ce projet porte sur la gestion des adhérents, des cours et des réservations d'un club réparti entre trois salles. Le modèle L1 et ses contraintes ont été créés sur Oracle. Les données du lot 6 sont chargées ; les contrôles C1 à C9 et les dix requêtes métier ont été exécutés. Leurs résultats sont consignés dans `docs/L2_chargement_sql/`. L'étude L3 et la campagne de 30 séries de mesures sur Oracle sont documentées dans `docs/L3_normalisation/`.

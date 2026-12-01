@@ -1,0 +1,739 @@
+VERSION 8.0.34
+REPARTITION PAR SALLE
+[
+  {
+    _id: 2,
+    cours: 6318
+  },
+  {
+    _id: 3,
+    cours: 9042
+  },
+  {
+    _id: 4,
+    cours: 13211
+  }
+]
+REPARTITION PHYSIQUE PAR SHARD
+[
+  {
+    shard: 'g08-shard2',
+    count: 14504
+  },
+  {
+    shard: 'g08-shard1',
+    count: 14067
+  }
+]
+Q1 : consulter le détail d'un cours
+{
+  _id: 1,
+  libelle: 'Cours boxe 1',
+  categorie: 'boxe',
+  id_salle: 4,
+  debut_local: '2026-06-30T19:15:00',
+  duree_minutes: 120,
+  capacite: 15,
+  prix_unitaire: Decimal128('2')
+}
+PLAN Q1
+{
+  queryPlanner: {
+    winningPlan: {
+      stage: 'SINGLE_SHARD',
+      shards: [
+        {
+          explainVersion: '1',
+          shardName: 'g08-shard1',
+          connectionString: 'g08-shard1/shard1:27017',
+          serverInfo: {
+            host: 'bf3630d96547',
+            port: 27017,
+            version: '8.0.34',
+            gitVersion: '51db4515a6597aedcf6188ee4e48a27e65b065ae'
+          },
+          namespace: 'groupe08_l6_l7.cours',
+          parsedQuery: {
+            _id: {
+              '$eq': 1
+            }
+          },
+          indexFilterSet: false,
+          queryHash: '9B5DE45B',
+          planCacheShapeHash: '9B5DE45B',
+          planCacheKey: '6E5A1F82',
+          optimizationTimeMillis: 0,
+          maxIndexedOrSolutionsReached: false,
+          maxIndexedAndSolutionsReached: false,
+          maxScansToExplodeReached: false,
+          prunedSimilarIndexes: false,
+          winningPlan: {
+            isCached: false,
+            stage: 'EXPRESS_IXSCAN',
+            keyPattern: '{ _id: 1 }',
+            indexName: '_id_'
+          },
+          rejectedPlans: []
+        }
+      ]
+    }
+  },
+  executionStats: {
+    nReturned: 1,
+    executionTimeMillis: 0,
+    totalKeysExamined: 1,
+    totalDocsExamined: 1,
+    executionStages: {
+      stage: 'SINGLE_SHARD',
+      nReturned: 1,
+      executionTimeMillis: 0,
+      totalKeysExamined: 1,
+      totalDocsExamined: 1,
+      totalChildMillis: Long('0'),
+      shards: [
+        {
+          shardName: 'g08-shard1',
+          executionSuccess: true,
+          nReturned: 1,
+          executionTimeMillis: 0,
+          totalKeysExamined: 1,
+          totalDocsExamined: 1,
+          executionStages: {
+            isCached: false,
+            stage: 'EXPRESS_IXSCAN',
+            keyPattern: '{ _id: 1 }',
+            indexName: '_id_',
+            keysExamined: 1,
+            docsExamined: 1,
+            nReturned: 1
+          }
+        }
+      ]
+    }
+  },
+  serverInfo: {
+    host: '0fe6ecc891ce',
+    port: 27017,
+    version: '8.0.34',
+    gitVersion: '51db4515a6597aedcf6188ee4e48a27e65b065ae'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  command: {
+    find: 'cours',
+    filter: {
+      _id: 1
+    },
+    lsid: {
+      id: UUID('bd3254f3-19ca-4e40-b116-6ef2d6e78948')
+    },
+    '$clusterTime': {
+      clusterTime: Timestamp({ t: 1796114977, i: 1 }),
+      signature: {
+        hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+        keyId: 0
+      }
+    },
+    '$db': 'groupe08_l6_l7'
+  },
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1796114977, i: 1 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1796114975, i: 3 })
+}
+Q2 : catalogue yoga à Villeurbanne en janvier, dix premiers cours
+[
+  {
+    _id: 13589,
+    libelle: 'Cours yoga 13589',
+    categorie: 'yoga',
+    id_salle: 2,
+    debut_local: '2026-01-01T19:00:00',
+    duree_minutes: 60,
+    capacite: 15,
+    prix_unitaire: Decimal128('11')
+  },
+  {
+    _id: 20684,
+    libelle: 'Cours yoga 20684',
+    categorie: 'yoga',
+    id_salle: 2,
+    debut_local: '2026-01-03T13:45:00',
+    duree_minutes: 60,
+    capacite: 10,
+    prix_unitaire: Decimal128('2')
+  },
+  {
+    _id: 14993,
+    libelle: 'Cours yoga 14993',
+    categorie: 'yoga',
+    id_salle: 2,
+    debut_local: '2026-01-04T08:15:00',
+    duree_minutes: 45,
+    capacite: 20,
+    prix_unitaire: Decimal128('1')
+  },
+  {
+    _id: 218,
+    libelle: 'Cours yoga 218',
+    categorie: 'yoga',
+    id_salle: 2,
+    debut_local: '2026-01-05T08:30:00',
+    duree_minutes: 120,
+    capacite: 20,
+    prix_unitaire: Decimal128('11')
+  },
+  {
+    _id: 4172,
+    libelle: 'Cours yoga 4172',
+    categorie: 'yoga',
+    id_salle: 2,
+    debut_local: '2026-01-05T18:00:00',
+    duree_minutes: 120,
+    capacite: 13,
+    prix_unitaire: Decimal128('11')
+  },
+  {
+    _id: 3157,
+    libelle: 'Cours yoga 3157',
+    categorie: 'yoga',
+    id_salle: 2,
+    debut_local: '2026-01-05T18:30:00',
+    duree_minutes: 60,
+    capacite: 22,
+    prix_unitaire: Decimal128('9')
+  },
+  {
+    _id: 18470,
+    libelle: 'Cours yoga 18470',
+    categorie: 'yoga',
+    id_salle: 2,
+    debut_local: '2026-01-06T12:45:00',
+    duree_minutes: 90,
+    capacite: 20,
+    prix_unitaire: Decimal128('3')
+  },
+  {
+    _id: 16148,
+    libelle: 'Cours yoga 16148',
+    categorie: 'yoga',
+    id_salle: 2,
+    debut_local: '2026-01-06T13:00:00',
+    duree_minutes: 120,
+    capacite: 29,
+    prix_unitaire: Decimal128('3')
+  },
+  {
+    _id: 23636,
+    libelle: 'Cours yoga 23636',
+    categorie: 'yoga',
+    id_salle: 2,
+    debut_local: '2026-01-06T19:15:00',
+    duree_minutes: 90,
+    capacite: 28,
+    prix_unitaire: Decimal128('3')
+  },
+  {
+    _id: 5018,
+    libelle: 'Cours yoga 5018',
+    categorie: 'yoga',
+    id_salle: 2,
+    debut_local: '2026-01-07T20:15:00',
+    duree_minutes: 45,
+    capacite: 17,
+    prix_unitaire: Decimal128('2')
+  }
+]
+PLAN Q2
+{
+  queryPlanner: {
+    winningPlan: {
+      stage: 'SHARD_MERGE_SORT',
+      shards: [
+        {
+          explainVersion: '1',
+          shardName: 'g08-shard1',
+          connectionString: 'g08-shard1/shard1:27017',
+          serverInfo: {
+            host: 'bf3630d96547',
+            port: 27017,
+            version: '8.0.34',
+            gitVersion: '51db4515a6597aedcf6188ee4e48a27e65b065ae'
+          },
+          namespace: 'groupe08_l6_l7.cours',
+          parsedQuery: {
+            '$and': [
+              {
+                categorie: {
+                  '$eq': 'yoga'
+                }
+              },
+              {
+                id_salle: {
+                  '$eq': 2
+                }
+              },
+              {
+                debut_local: {
+                  '$lt': '2026-02-01T00:00:00'
+                }
+              },
+              {
+                debut_local: {
+                  '$gte': '2026-01-01T00:00:00'
+                }
+              }
+            ]
+          },
+          indexFilterSet: false,
+          queryHash: '61011E2F',
+          planCacheShapeHash: '61011E2F',
+          planCacheKey: 'ECE4D2A4',
+          optimizationTimeMillis: 0,
+          maxIndexedOrSolutionsReached: false,
+          maxIndexedAndSolutionsReached: false,
+          maxScansToExplodeReached: false,
+          prunedSimilarIndexes: false,
+          winningPlan: {
+            isCached: false,
+            stage: 'LIMIT',
+            limitAmount: 10,
+            inputStage: {
+              stage: 'SHARDING_FILTER',
+              inputStage: {
+                stage: 'FETCH',
+                inputStage: {
+                  stage: 'IXSCAN',
+                  keyPattern: {
+                    id_salle: 1,
+                    categorie: 1,
+                    debut_local: 1
+                  },
+                  indexName: 'id_salle_1_categorie_1_debut_local_1',
+                  isMultiKey: false,
+                  multiKeyPaths: {
+                    id_salle: [],
+                    categorie: [],
+                    debut_local: []
+                  },
+                  isUnique: false,
+                  isSparse: false,
+                  isPartial: false,
+                  indexVersion: 2,
+                  direction: 'forward',
+                  indexBounds: {
+                    id_salle: [
+                      '[2, 2]'
+                    ],
+                    categorie: [
+                      '["yoga", "yoga"]'
+                    ],
+                    debut_local: [
+                      '["2026-01-01T00:00:00", "2026-02-01T00:00:00")'
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          rejectedPlans: []
+        },
+        {
+          explainVersion: '1',
+          shardName: 'g08-shard2',
+          connectionString: 'g08-shard2/shard2:27017',
+          serverInfo: {
+            host: '9c9a2a69446e',
+            port: 27017,
+            version: '8.0.34',
+            gitVersion: '51db4515a6597aedcf6188ee4e48a27e65b065ae'
+          },
+          namespace: 'groupe08_l6_l7.cours',
+          parsedQuery: {
+            '$and': [
+              {
+                categorie: {
+                  '$eq': 'yoga'
+                }
+              },
+              {
+                id_salle: {
+                  '$eq': 2
+                }
+              },
+              {
+                debut_local: {
+                  '$lt': '2026-02-01T00:00:00'
+                }
+              },
+              {
+                debut_local: {
+                  '$gte': '2026-01-01T00:00:00'
+                }
+              }
+            ]
+          },
+          indexFilterSet: false,
+          queryHash: '61011E2F',
+          planCacheShapeHash: '61011E2F',
+          planCacheKey: 'ECE4D2A4',
+          optimizationTimeMillis: 0,
+          maxIndexedOrSolutionsReached: false,
+          maxIndexedAndSolutionsReached: false,
+          maxScansToExplodeReached: false,
+          prunedSimilarIndexes: false,
+          winningPlan: {
+            isCached: false,
+            stage: 'LIMIT',
+            limitAmount: 10,
+            inputStage: {
+              stage: 'SHARDING_FILTER',
+              inputStage: {
+                stage: 'FETCH',
+                inputStage: {
+                  stage: 'IXSCAN',
+                  keyPattern: {
+                    id_salle: 1,
+                    categorie: 1,
+                    debut_local: 1
+                  },
+                  indexName: 'id_salle_1_categorie_1_debut_local_1',
+                  isMultiKey: false,
+                  multiKeyPaths: {
+                    id_salle: [],
+                    categorie: [],
+                    debut_local: []
+                  },
+                  isUnique: false,
+                  isSparse: false,
+                  isPartial: false,
+                  indexVersion: 2,
+                  direction: 'forward',
+                  indexBounds: {
+                    id_salle: [
+                      '[2, 2]'
+                    ],
+                    categorie: [
+                      '["yoga", "yoga"]'
+                    ],
+                    debut_local: [
+                      '["2026-01-01T00:00:00", "2026-02-01T00:00:00")'
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          rejectedPlans: []
+        }
+      ]
+    }
+  },
+  executionStats: {
+    nReturned: 20,
+    executionTimeMillis: 0,
+    totalKeysExamined: 20,
+    totalDocsExamined: 20,
+    executionStages: {
+      stage: 'SHARD_MERGE_SORT',
+      nReturned: 20,
+      executionTimeMillis: 0,
+      totalKeysExamined: 20,
+      totalDocsExamined: 20,
+      totalChildMillis: Long('0'),
+      shards: [
+        {
+          shardName: 'g08-shard1',
+          executionSuccess: true,
+          nReturned: 10,
+          executionTimeMillis: 0,
+          totalKeysExamined: 10,
+          totalDocsExamined: 10,
+          executionStages: {
+            isCached: false,
+            stage: 'LIMIT',
+            nReturned: 10,
+            executionTimeMillisEstimate: 0,
+            works: 11,
+            advanced: 10,
+            needTime: 0,
+            needYield: 0,
+            saveState: 0,
+            restoreState: 0,
+            isEOF: 1,
+            limitAmount: 10,
+            inputStage: {
+              stage: 'SHARDING_FILTER',
+              nReturned: 10,
+              executionTimeMillisEstimate: 0,
+              works: 10,
+              advanced: 10,
+              needTime: 0,
+              needYield: 0,
+              saveState: 0,
+              restoreState: 0,
+              isEOF: 0,
+              chunkSkips: 0,
+              inputStage: {
+                stage: 'FETCH',
+                nReturned: 10,
+                executionTimeMillisEstimate: 0,
+                works: 10,
+                advanced: 10,
+                needTime: 0,
+                needYield: 0,
+                saveState: 0,
+                restoreState: 0,
+                isEOF: 0,
+                docsExamined: 10,
+                alreadyHasObj: 0,
+                inputStage: {
+                  stage: 'IXSCAN',
+                  nReturned: 10,
+                  executionTimeMillisEstimate: 0,
+                  works: 10,
+                  advanced: 10,
+                  needTime: 0,
+                  needYield: 0,
+                  saveState: 0,
+                  restoreState: 0,
+                  isEOF: 0,
+                  keyPattern: {
+                    id_salle: 1,
+                    categorie: 1,
+                    debut_local: 1
+                  },
+                  indexName: 'id_salle_1_categorie_1_debut_local_1',
+                  isMultiKey: false,
+                  multiKeyPaths: {
+                    id_salle: [],
+                    categorie: [],
+                    debut_local: []
+                  },
+                  isUnique: false,
+                  isSparse: false,
+                  isPartial: false,
+                  indexVersion: 2,
+                  direction: 'forward',
+                  indexBounds: {
+                    id_salle: [
+                      '[2, 2]'
+                    ],
+                    categorie: [
+                      '["yoga", "yoga"]'
+                    ],
+                    debut_local: [
+                      '["2026-01-01T00:00:00", "2026-02-01T00:00:00")'
+                    ]
+                  },
+                  keysExamined: 10,
+                  seeks: 1,
+                  dupsTested: 0,
+                  dupsDropped: 0
+                }
+              }
+            }
+          }
+        },
+        {
+          shardName: 'g08-shard2',
+          executionSuccess: true,
+          nReturned: 10,
+          executionTimeMillis: 0,
+          totalKeysExamined: 10,
+          totalDocsExamined: 10,
+          executionStages: {
+            isCached: false,
+            stage: 'LIMIT',
+            nReturned: 10,
+            executionTimeMillisEstimate: 0,
+            works: 11,
+            advanced: 10,
+            needTime: 0,
+            needYield: 0,
+            saveState: 0,
+            restoreState: 0,
+            isEOF: 1,
+            limitAmount: 10,
+            inputStage: {
+              stage: 'SHARDING_FILTER',
+              nReturned: 10,
+              executionTimeMillisEstimate: 0,
+              works: 10,
+              advanced: 10,
+              needTime: 0,
+              needYield: 0,
+              saveState: 0,
+              restoreState: 0,
+              isEOF: 0,
+              chunkSkips: 0,
+              inputStage: {
+                stage: 'FETCH',
+                nReturned: 10,
+                executionTimeMillisEstimate: 0,
+                works: 10,
+                advanced: 10,
+                needTime: 0,
+                needYield: 0,
+                saveState: 0,
+                restoreState: 0,
+                isEOF: 0,
+                docsExamined: 10,
+                alreadyHasObj: 0,
+                inputStage: {
+                  stage: 'IXSCAN',
+                  nReturned: 10,
+                  executionTimeMillisEstimate: 0,
+                  works: 10,
+                  advanced: 10,
+                  needTime: 0,
+                  needYield: 0,
+                  saveState: 0,
+                  restoreState: 0,
+                  isEOF: 0,
+                  keyPattern: {
+                    id_salle: 1,
+                    categorie: 1,
+                    debut_local: 1
+                  },
+                  indexName: 'id_salle_1_categorie_1_debut_local_1',
+                  isMultiKey: false,
+                  multiKeyPaths: {
+                    id_salle: [],
+                    categorie: [],
+                    debut_local: []
+                  },
+                  isUnique: false,
+                  isSparse: false,
+                  isPartial: false,
+                  indexVersion: 2,
+                  direction: 'forward',
+                  indexBounds: {
+                    id_salle: [
+                      '[2, 2]'
+                    ],
+                    categorie: [
+                      '["yoga", "yoga"]'
+                    ],
+                    debut_local: [
+                      '["2026-01-01T00:00:00", "2026-02-01T00:00:00")'
+                    ]
+                  },
+                  keysExamined: 10,
+                  seeks: 1,
+                  dupsTested: 0,
+                  dupsDropped: 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  queryShapeHash: '50089FE84C053EF47DE2DA621101B96F9B34E5ECF72007BCD0169F0E9EF3DDCB',
+  serverInfo: {
+    host: '0fe6ecc891ce',
+    port: 27017,
+    version: '8.0.34',
+    gitVersion: '51db4515a6597aedcf6188ee4e48a27e65b065ae'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  command: {
+    find: 'cours',
+    filter: {
+      id_salle: 2,
+      categorie: 'yoga',
+      debut_local: {
+        '$gte': '2026-01-01T00:00:00',
+        '$lt': '2026-02-01T00:00:00'
+      }
+    },
+    sort: {
+      debut_local: 1
+    },
+    limit: 10,
+    lsid: {
+      id: UUID('bd3254f3-19ca-4e40-b116-6ef2d6e78948')
+    },
+    '$clusterTime': {
+      clusterTime: Timestamp({ t: 1796114977, i: 1 }),
+      signature: {
+        hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+        keyId: 0
+      }
+    },
+    '$db': 'groupe08_l6_l7'
+  },
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1796114977, i: 1 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1796114975, i: 3 })
+}
+Q3 : nombre de cours par catégorie
+[
+  {
+    _id: 'boxe',
+    cours: 5779
+  },
+  {
+    _id: 'cross-training',
+    cours: 5681
+  },
+  {
+    _id: 'natation',
+    cours: 5711
+  },
+  {
+    _id: 'pilates',
+    cours: 5635
+  },
+  {
+    _id: 'yoga',
+    cours: 5765
+  }
+]
+METADONNEES SHARDING
+{
+  _id: 'groupe08_l6_l7.cours',
+  lastmodEpoch: ObjectId('6b0e8a0df45d629fd85d2161'),
+  lastmod: ISODate('2026-12-01T08:49:17.089Z'),
+  timestamp: Timestamp({ t: 1796114957, i: 8 }),
+  uuid: UUID('1514cc53-cdf2-4d86-a26f-3e9bde963a66'),
+  key: {
+    _id: 'hashed'
+  },
+  unique: false,
+  noBalance: false
+}
