@@ -1,5 +1,38 @@
 # Journal de bord
 
+## 2026-12-01 — L7 MongoDB et Redis
+
+- Deux besoins : catalogue des cours MongoDB réutilisé depuis L6 et sessions
+  temporaires Redis. Ajout du service Redis éphémère au laboratoire dédié.
+- Redis : lecture de la session vérifiée, TTL initial de trois secondes, puis
+  absence après quatre secondes. Déconnexion : `DEL = 1`, puis `EXISTS = 0`.
+  Seules les clés de test de cette exécution sont supprimées. Preuve conservée
+  dans `preuves/L7_nosql/redis_sessions.txt`.
+- Guide L7 ajouté avec modèle, limites de conservation et commandes reproductibles.
+  La contrainte supplémentaire du groupe reste inconnue ; les captures et
+  l'authentification applicative de production ne sont pas couvertes par ces tests.
+- Assistance Codex déclarée pour les scripts et la documentation. Les commits
+  locaux sont séparés par livrable : L6 d'abord, puis L7. Aucun push.
+
+## 2026-12-01 — L6 MongoDB
+
+- Références GitHub récupérées, aucun nouveau commit distant à intégrer et aucun push.
+  Les modifications Oracle L6 déjà présentes sont conservées hors de ce commit.
+- Port 27018 occupé par `aquasave-mongo` : création d'un laboratoire dédié sans port
+  hôte, sans interrompre cet autre projet. Les conteneurs du kit démarrés pour le
+  diagnostic ont été remis à l'arrêt.
+- Import de 28 571 cours sur MongoDB 8.0.34 ; clé `_id: "hashed"`, 14 067 et 14 504
+  documents par shard. Comparaison de tous les champs après export : aucun écart.
+- Panne du premier shard : erreur 50 / `MaxTimeMSExpired`, autre shard lisible.
+  Après reprise du même volume, les 28 571 documents sont identiques aux sources.
+  Preuves dans `preuves/L6_distribution/mongodb/`.
+- Aide de Codex pour les scripts et guides. Les helpers `assert.soon` et
+  `assert.commandWorked` proposés étaient absents du shell : détection à l'exécution
+  puis correction. Le code JavaScript passe par stdin pour préserver les guillemets
+  sous PowerShell 5.
+- Oracle non exécuté : fragments, liens, vues globales, panne Oracle et captures
+  restent à compléter. Contrainte supplémentaire du groupe encore inconnue.
+
 ## 2026-11-01
 
 - Mise en place du dossier de travail pour L1, L2 et L3, puis copie des quatre CSV dans `data/raw/`.

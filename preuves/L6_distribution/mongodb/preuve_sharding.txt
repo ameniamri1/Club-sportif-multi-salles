@@ -1,0 +1,15 @@
+PREUVE sharding - UTC 2026-12-01T09:04:41.8006650Z
+Connexion : g08-mongos:27017 / base groupe08_l6_l7 / collection cours
+MongoDB 8.0.34
+REQUETE : config.collections.findOne({_id:"groupe08_l6_l7.cours"})
+{"collection":"groupe08_l6_l7.cours","cle":{"_id":"hashed"}}
+REQUETE : cours.countDocuments({})
+{"cours":28571}
+REQUETE : cours.aggregate([{$group:{_id:"$id_salle",cours:{$sum:1}}},{$sort:{_id:1}}])
+{"_id":2,"cours":6318}
+{"_id":3,"cours":9042}
+{"_id":4,"cours":13211}
+REQUETE : cours.aggregate([{$collStats:{count:{}}},{$project:{_id:0,shard:1,count:1}}])
+{"shard":"g08-shard1","count":14067}
+{"shard":"g08-shard2","count":14504}
+SUCCES : collection shardee et effectifs verifies
