@@ -1,5 +1,9 @@
 # Club sportif multi-salles
 
+L7 réutilise le catalogue MongoDB et ajoute les sessions temporaires Redis.
+Le [guide NoSQL](docs/L7_nosql/guide_execution.md) décrit les deux besoins,
+les commandes et les tests d'expiration et de déconnexion.
+
 Les scripts MongoDB de L6 sont décrits dans le [guide MongoDB](docs/L6_distribution/guide_mongodb.md).
 Les 28 571 cours ont été chargés sur deux shards, avec vérification du contenu et
 panne/reprise testée. Voir le [bilan du sharding](docs/L6_distribution/mongodb_sharding.md).

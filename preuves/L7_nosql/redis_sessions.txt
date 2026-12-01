@@ -1,0 +1,5 @@
+Test Redis UTC : 2026-12-01T08:49:39.2245294Z
+Session retrouvee ; TTL observe : 3 secondes
+Apres expiration : EXISTS = 0
+Deconnexion : DEL = 1 puis EXISTS = 0
+SUCCES : lecture, expiration et deconnexion verifiees.

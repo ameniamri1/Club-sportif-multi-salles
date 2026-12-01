@@ -30,6 +30,11 @@ services:
     command: [mongos, --configdb, 'g08-config/config:27017', --bind_ip_all, --port, '27017']
     mem_limit: 384m
     depends_on: [config, shard1, shard2]
+  redis:
+    image: redis:8
+    container_name: g08-redis
+    command: [redis-server, --save, '', --appendonly, 'no']
+    mem_limit: 128m
 
 volumes:
   config:

@@ -1,5 +1,19 @@
 # Journal de bord
 
+## 2026-12-01 — L7 MongoDB et Redis
+
+- Deux besoins : catalogue des cours MongoDB réutilisé depuis L6 et sessions
+  temporaires Redis. Ajout du service Redis éphémère au laboratoire dédié.
+- Redis : lecture de la session vérifiée, TTL initial de trois secondes, puis
+  absence après quatre secondes. Déconnexion : `DEL = 1`, puis `EXISTS = 0`.
+  Seules les clés de test de cette exécution sont supprimées. Preuve conservée
+  dans `preuves/L7_nosql/redis_sessions.txt`.
+- Guide L7 ajouté avec modèle, limites de conservation et commandes reproductibles.
+  La contrainte supplémentaire du groupe reste inconnue ; les captures et
+  l'authentification applicative de production ne sont pas couvertes par ces tests.
+- Assistance Codex déclarée pour les scripts et la documentation. Les commits
+  locaux sont séparés par livrable : L6 d'abord, puis L7. Aucun push.
+
 ## 2026-12-01 — L6 MongoDB
 
 - Références GitHub récupérées, aucun nouveau commit distant à intégrer et aucun push.
