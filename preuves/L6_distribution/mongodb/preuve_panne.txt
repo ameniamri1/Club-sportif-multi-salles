@@ -1,0 +1,14 @@
+PREUVE panne - UTC 2026-12-01T09:05:42.3634973Z
+Connexion : g08-mongos:27017 / base groupe08_l6_l7 / collection cours
+AVANT : 28571 cours accessibles
+COMMANDE : docker stop g08-mongo-shard1
+g08-mongo-shard1
+REQUETE PENDANT PANNE : cours.find({}).maxTimeMS(3000).toArray()
+{"code":50,"nom":"MaxTimeMSExpired","message":"Encountered non-retryable error during query :: caused by :: operation exceeded time limit"}
+Connexion directe : g08-mongo-shard2 / groupe08_l6_l7.cours
+REQUETE : cours.countDocuments({})
+14504
+COMMANDE DE REPRISE : docker start g08-mongo-shard1
+g08-mongo-shard1
+APRES REPRISE : 28571 cours accessibles
+Comparaison bidirectionnelle : 28571 documents identiques, tous les champs v�rifi�s.

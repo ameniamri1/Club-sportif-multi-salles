@@ -8,7 +8,7 @@
 -- Aucun identifiant de connexion ni mot de passe n'est inclus.
 -- Les controles L2 reutilises ci-dessous ciblent le jeu officiel du groupe 08.
 -- Attendus et resultats observes : docs/L6_distribution/analyse_besoins.md.
--- Ce fichier assemble les trois requetes executees separement dans SQL Developer.
+-- Ce fichier assemble les quatre requetes executees separement dans SQL Developer.
 -- L'execution du fichier assemble reste a verifier.
 
 SET DEFINE ON
@@ -102,6 +102,45 @@ SELECT nombre_sites,
 FROM groupes
 GROUP BY nombre_sites
 ORDER BY nombre_sites;
+
+PROMPT L6.1-D - Trois journees les plus chargees par site en janvier 2026
+-- Periode : date de reservation, pas date du cours ; annulations valides incluses.
+-- Janvier 2026 contient la journee maximale deja identifiee par C4.
+-- Mesure journaliere : ne permet pas de deduire la concurrence ou un debit de pointe.
+WITH activite_journaliere AS (
+    SELECT id_site,
+           TRUNC(CAST(date_reservation AS DATE)) AS jour,
+           COUNT(*) AS reservations
+    FROM v_operations_valides
+    WHERE id_lot = &&lot_import
+      AND date_reservation >= TIMESTAMP '2026-01-01 00:00:00'
+      AND date_reservation <  TIMESTAMP '2026-02-01 00:00:00'
+    GROUP BY id_site,
+             TRUNC(CAST(date_reservation AS DATE))
+), classement AS (
+    SELECT id_site,
+           jour,
+           reservations,
+           SUM(reservations) OVER (
+               PARTITION BY id_site
+           ) AS total_janvier,
+           ROW_NUMBER() OVER (
+               PARTITION BY id_site
+               ORDER BY reservations DESC, jour
+           ) AS rang
+    FROM activite_journaliere
+)
+SELECT s.ville,
+       c.rang,
+       TO_CHAR(c.jour, 'YYYY-MM-DD') AS jour,
+       c.reservations AS reservations_du_jour,
+       c.total_janvier,
+       ROUND(100 * c.reservations / c.total_janvier, 2) AS part_du_mois_pct
+FROM classement c
+JOIN brut_salle s
+    ON s.id_lot = &&lot_import AND s.id_salle = c.id_site
+WHERE c.rang <= 3
+ORDER BY s.id_salle, c.rang;
 
 -- Verifier les totaux et les valeurs de reference dans le document associe.
 -- Conserver la sortie et les captures (requete, resultat, connexion visibles).
