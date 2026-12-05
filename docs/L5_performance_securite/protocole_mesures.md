@@ -70,4 +70,4 @@ Captures disponibles dans le dépôt :
 
 - [L5_stats_initiales_passage_2.png](../../preuves/L5_stats_initiales_passage_2.png)
 
-Les résultats détaillés sont retranscrits à partir des sorties SQL Developer observées pendant les essais. Toutes ces sorties ne disposent pas d’une capture conservée dans le dépôt.
+Les résultats détaillés sont retranscrits à partir des sorties SQL Developer observées pendant les essais.
