@@ -23,3 +23,20 @@
 - Deuxième série de Q06 sur le lot 6 : résultats toujours identiques, médianes de 0,07 s et 0,04 s, soit une baisse d'environ 42,9 %. La copie est plus rapide dans chacun des dix passages des deux séries, sans garantie d'un pourcentage stable sur ces durées courtes. Le stockage reste inchangé et les plans restent inaccessibles avec les droits actuels. La deuxième sortie a été ajoutée aux preuves et l'analyse L3 actualisée.
 - Adaptation du script de mesure pour lancer automatiquement 30 séries de cinq passages, soit 150 mesures par version hors chauffe. Ajout des médianes par série, des deux résumés globaux et du nombre de séries où la copie est plus rapide. Les mesures de ces 30 séries restent à exécuter dans SQL Developer.
 - Exécution de la campagne de 30 séries sur Oracle pour le lot 6. Les 150 mesures par version donnent des médianes de 0,07 s et 0,05 s, soit une baisse de 28,57 %. La médiane dénormalisée est inférieure dans 29 séries et égale dans une série ; les résultats de Q06 sont identiques. Relecture des 150 couples de mesures et vérification du bilan. Stockage inchangé, plans toujours inaccessibles. La sortie complète est conservée dans `preuves/L3_normalisation/mesures_oracle_lot_6_30_series.txt` et l'étude L3 a été actualisée.
+
+## 2026-12-05 — Contribution d’Ikram, L4 et L5
+
+- Reprise des travaux sur la base Oracle locale, service FREEPDB1, schéma PROJET_MULTISITE et lot 26. Chargement métier vérifié : 4 sites, 20 416 usagers, 20 467 correspondances sources, 28 571 ressources et 364 516 opérations valides.
+- Vérification de la compilation des trois déclencheurs et du package PKG_RESERVATION : objets VALID, aucune erreur de compilation affichée.
+- Validation des six tests fonctionnels : groupe multisite, refus de sur-réservation, atomicité après erreur d’insertion, contrôles des dates et audit transactionnel. Données de test annulées.
+- Démonstration avec deux sessions : sans verrouillage, deux réservations occupent chacune des ressources de capacité 1. Avec le package, B attend la libération des verrous de A pendant 58,05 secondes, puis refuse le groupe avec ORA-20107 après le COMMIT de A. Aucun groupe ni opération de B conservé.
+- Nettoyage des données de concurrence : retour à 28 571 ressources et 364 516 opérations.
+- Mesure de Q03, Q04 et Q09 sur trois passages avant et après optimisation. Les index ne démontrent aucun gain pour Q03 et Q04 sur ce lot.
+- Création de MV_DEPENSES_CONFIRMEES : 20 416 personnes, 336 092 réservations confirmées et montant total de 2 016 406. Comparaison initiale avec les agrégats sources : aucun écart.
+- Première campagne : médiane de Q09 réduite de 1,898 s à 0,021 s ; lectures logiques réduites de 12 757 à 288. Coût de création de la vue matérialisée : 2,584 s.
+- Création du compte L5_LECTURE et du rôle ROLE_LECTURE_STATS. Lecture autorisée des statistiques et des emails masqués ; accès direct aux quatre objets sensibles testés refusé avec ORA-00942.
+- Activation de la politique L5_AUDIT_LECTURE et consultation des traces d’audit unifié avec SYS.
+- Détection d’une dépendance des conversions numériques aux paramètres de session : les statistiques étaient vides avec le format français. Correction des conversions dans validate_data.sql ; totaux corrects sous format français et contrôles C1 à C9 inchangés.
+- Recompilation de la vue matérialisée après correction : vue et table de stockage VALID, totaux conservés.
+- Nouvelle série optimisée après correction : médianes Q03 = 2,247 s, Q04 = 3,160 s et Q09 = 0,014 s. Cette série est distinguée de la campagne précédente.
+- Rédaction des trois documents L4 et des trois documents L5. Les captures effectivement disponibles sont conservées dans preuves/.
