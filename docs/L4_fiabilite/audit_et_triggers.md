@@ -65,4 +65,4 @@ Captures disponibles dans le dépôt :
 - [L4_01_creation_audit_triggers.png](../../preuves/L4_01_creation_audit_triggers.png)
 - [L4_04_tests_fiabilite.png](../../preuves/L4_04_tests_fiabilite.png)
 
-Les résultats détaillés sont retranscrits à partir des sorties SQL Developer observées pendant les essais. Toutes ces sorties ne disposent pas d’une capture conservée dans le dépôt.
+Les résultats détaillés sont retranscrits à partir des sorties SQL Developer observées pendant les essais.
