@@ -1,0 +1,1 @@
+Comparaison bidirectionnelle par identifiant et tous les champs : 28571 documents identiques, aucun manquant, supplementaire ou modifie.

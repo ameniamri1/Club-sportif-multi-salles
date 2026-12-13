@@ -1,0 +1,20 @@
+{
+  "source": "data/raw/cours.csv",
+  "sha256": "81c721ffdb855e5ba66e69312b1c0b364b2075b673c150b62ac8fc7e129c9d1f",
+  "documents": 28571,
+  "par_salle": {
+    "2": 6318,
+    "3": 9042,
+    "4": 13211
+  },
+  "par_categorie": {
+    "boxe": 5779,
+    "cross-training": 5681,
+    "natation": 5711,
+    "pilates": 5635,
+    "yoga": 5765
+  },
+  "cardinalite_cle_salle": 3,
+  "cardinalite_cle_id_cours": 28571,
+  "dates": "Dates civiles sources, sans fuseau ; pas d'index TTL sur debut_local."
+}
