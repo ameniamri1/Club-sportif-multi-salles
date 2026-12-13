@@ -1,0 +1,7 @@
+SQL> SELECT COUNT(DISTINCT cle_personne) AS c1_personnes
+FROM v_usagers_source
+WHERE id_lot = 1;
+
+C1_PERSONNES
+------------
+       20416

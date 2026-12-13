@@ -1,0 +1,34 @@
+SQL> WITH activite AS (
+    SELECT id_lot,
+           id_site,
+           SUM(montant) AS chiffre_affaires
+    FROM v_operations_valides
+    WHERE id_lot = 1
+      AND statut = 'CONFIRMEE'
+    GROUP BY id_lot, id_site
+)
+SELECT s.id_salle AS id_site,
+       s.nom,
+       NVL(a.chiffre_affaires, 0) AS c5_chiffre_affaires
+FROM brut_salle s
+LEFT JOIN activite a
+       ON a.id_lot = s.id_lot
+      AND a.id_site = s.id_salle
+WHERE s.id_lot = 1
+ORDER BY s.id_salle;
+
+ID_SITE
+------------------------------------------------------------------------------------------------------------------------
+NOM			   C5_CHIFFRE_AFFAIRES
+-------------------------- -------------------
+1
+Siège                                        0
+
+2
+Site Villeurbanne			452631
+
+3
+Site Vénissieux                         639813
+
+4
+Site Lyon				923962

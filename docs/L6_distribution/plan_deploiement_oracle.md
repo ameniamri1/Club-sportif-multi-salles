@@ -2,6 +2,8 @@
 
 ## Statut
 
+Le rejeu du 13 décembre 2026 a mis en œuvre les fragments et les vues globales sur quatre schémas d’une même PDB. Le [compte rendu du rejeu](rejeu_oracle.md) décrit les scripts et les résultats effectivement obtenus. Le plan ci-dessous conserve les variantes et hypothèses de l’étude initiale.
+
 Proposition du 2 novembre 2026, à valider avant toute étape technique.
 L'[architecture logique hybride](architecture_logique.md) seule est validée.
 Aucun rôle, schéma, lien, table, procédure, vue ou donnée n'est créé par ce plan.

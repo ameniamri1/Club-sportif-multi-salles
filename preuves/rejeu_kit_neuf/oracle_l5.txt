@@ -1,0 +1,1297 @@
+>>> projet_multisite / 06_performance_securite/01_mesures_initiales.sql
+ID_LOT à mesurer : 
+Session altered.
+
+Elapsed: 00:00:00.00
+Q03 - Version initiale
+
+no rows selected
+
+Elapsed: 00:00:02.59
+Q04 - Version initiale
+
+CLE_PERSONNE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EMAIL:adam.andre3158@example.org
+EMAIL:adam.benali2275@example.org
+EMAIL:adam.benali2428@example.org
+EMAIL:adam.bernard12171@example.org
+EMAIL:adam.bertrand1269@example.org
+EMAIL:adam.bertrand1408@example.org
+EMAIL:adam.bertrand19216@example.org
+EMAIL:adam.bertrand5617@example.org
+EMAIL:adam.blanc3387@example.org
+EMAIL:adam.bonnet7504@example.org
+EMAIL:adam.bonnet8419@example.org
+EMAIL:adam.chen11931@example.org
+EMAIL:adam.chen1194@example.org
+EMAIL:adam.chen16661@example.org
+EMAIL:adam.chen3452@example.org
+EMAIL:adam.david15801@example.org
+EMAIL:adam.david18696@example.org
+EMAIL:adam.david8570@example.org
+EMAIL:adam.diallo11769@example.org
+EMAIL:adam.diallo13789@example.org
+
+20 rows selected.
+
+Elapsed: 00:00:03.09
+Q09 - Version initiale
+
+CLE_PERSONNE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RESERVATIONS	MONTANT
+------------ ----------
+EMAIL:amine.nicolas19694@example.org
+	  30	    229
+
+EMAIL:ali.silva3062@example.org
+	  36	    225
+
+EMAIL:amine.rousseau4248@example.org
+	  33	    217
+
+EMAIL:jules.richard210@example.org
+	  28	    217
+
+EMAIL:amine.laurent5277@example.org
+	  29	    215
+
+EMAIL:arthur.martinez7377@example.org
+	  31	    213
+
+EMAIL:hugo.chen14744@example.org
+	  33	    212
+
+EMAIL:anna.lambert20131@example.org
+	  29	    211
+
+EMAIL:nina.petit9690@example.org
+	  32	    211
+
+EMAIL:lina.durand11266@example.org
+	  26	    209
+
+EMAIL:karim.thomas1623@example.org
+	  31	    208
+
+EMAIL:louise.silva6705@example.org
+	  33	    208
+
+EMAIL:noah.thomas19606@example.org
+	  33	    207
+
+EMAIL:ali.haddad5483@example.org
+	  30	    206
+
+EMAIL:manon.roussel9243@example.org
+	  29	    205
+
+EMAIL:nina.dubois223@example.org
+	  29	    205
+
+EMAIL:alice.david9459@example.org
+	  29	    204
+
+EMAIL:lucas.blanc17511@example.org
+	  33	    203
+
+EMAIL:ismael.chen13086@example.org
+	  29	    202
+
+EMAIL:paul.thomas11875@example.org
+	  28	    201
+
+
+20 rows selected.
+
+Elapsed: 00:00:02.80
+>>> projet_multisite / 06_performance_securite/02_plans_initiaux.sql
+ID_LOT des plans initiaux : 
+Session altered.
+
+Plan initial Q03
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 1286005938
+
+-------------------------------------------------------------------------------------------------------
+| Id  | Operation		     | Name	      | Rows  | Bytes |TempSpc| Cost (%CPU)| Time     |
+-------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT	     |		      |    20 | 40040 |       |  1347K	(1)| 00:00:53 |
+|*  1 |  COUNT STOPKEY		     |		      |       |       |       | 	   |	      |
+|   2 |   VIEW			     |		      | 19755 |    37M|       |  1347K	(1)| 00:00:53 |
+|*  3 |    SORT ORDER BY STOPKEY     |		      | 19755 |    37M|    38M|  1347K	(1)| 00:00:53 |
+|   4 |     VIEW		     |		      | 19755 |    37M|       |  1339K	(1)| 00:00:53 |
+|   5 |      MINUS HASH 	     |		      |       |       |       | 	   |	      |
+|*  6 |       TABLE ACCESS FULL      | BRUT_USAGER    | 19755 |    38M|       |   238	(0)| 00:00:01 |
+|*  7 |       FILTER		     |		      |       |       |       | 	   |	      |
+|*  8 |        HASH JOIN RIGHT OUTER |		      |   306K|  4713M|    91M|   303K	(1)| 00:00:12 |
+|*  9 | 	TABLE ACCESS FULL    | BRUT_RESSOURCE | 23556 |    90M|       |   272	(0)| 00:00:01 |
+|* 10 | 	HASH JOIN RIGHT OUTER|		      |   306K|  3530M|    76M|   123K	(1)| 00:00:05 |
+|* 11 | 	 TABLE ACCESS FULL   | BRUT_USAGER    | 19755 |    76M|       |   238	(0)| 00:00:01 |
+|* 12 | 	 TABLE ACCESS FULL   | BRUT_OPERATION |   306K|  2347M|       |  3017	(1)| 00:00:01 |
+-------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM<=20)
+   3 - filter(ROWNUM<=20)
+   6 - filter("A"."ID_LOT"=1)
+   7 - filter(CASE  WHEN ("R"."NUMERO_LIGNE" IS NULL OR TO_NUMBER("O"."MONTANT" DEFAULT NULL
+	      ON CONVERSION ERROR ,'99999999999999999999D999999999','nls_numeric_characters=''.,''')<0 OR
+	      TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD
+	      HH24:MI:SS')>CASE  WHEN (ROWID IS NOT NULL) THEN TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON
+	      CONVERSION ERROR ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 0 WHEN
+	      (TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'99999999999999999999D999999999','nls_numeric_characters=''.,''')>=0 AND
+	      TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD
+	      HH24:MI:SS')<=CASE  WHEN (ROWID IS NOT NULL) THEN TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON
+	      CONVERSION ERROR ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 1 ELSE NULL END =1)
+   8 - access("R"."ID_LOT"(+)="O"."ID_LOT" AND "R"."ID_COURS"(+)="O"."ID_COURS")
+   9 - filter("R"."ID_LOT"(+)=1)
+  10 - access("A"."ID_LOT"(+)="O"."ID_LOT" AND "A"."ID_ADHERENT"(+)="O"."ID_ADHERENT")
+  11 - filter("A"."ID_LOT"(+)=1)
+  12 - filter("O"."ID_LOT"=1)
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+
+45 rows selected.
+
+Plan initial Q04
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 3968297367
+
+------------------------------------------------------------------------------------------------------------------
+| Id  | Operation				| Name		 | Rows  | Bytes |TempSpc| Cost (%CPU)| Time	 |
+------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT			|		 |     1 |  2002 |	 |   150K  (1)| 00:00:06 |
+|*  1 |  COUNT STOPKEY				|		 |	 |	 |	 |	      | 	 |
+|   2 |   VIEW					|		 |     1 |  2002 |	 |   150K  (1)| 00:00:06 |
+|*  3 |    FILTER				|		 |	 |	 |	 |	      | 	 |
+|   4 |     SORT GROUP BY			|		 |     1 | 24126 |	 |   150K  (1)| 00:00:06 |
+|*  5 |      HASH JOIN RIGHT SEMI		|		 |  2832 |    65M|	 |   150K  (1)| 00:00:06 |
+|*  6 |       TABLE ACCESS FULL 		| BRUT_SALLE	 |     3 | 12051 |	 |     3   (0)| 00:00:01 |
+|*  7 |       HASH JOIN OUTER			|		 |  2832 |    54M|    43M|   150K  (1)| 00:00:06 |
+|*  8 |        HASH JOIN			|		 |  2832 |    43M|   136M|   144K  (1)| 00:00:06 |
+|*  9 | 	TABLE ACCESS FULL		| BRUT_RESSOURCE | 23556 |   135M|	 |   272   (0)| 00:00:01 |
+|* 10 | 	TABLE ACCESS FULL		| BRUT_OPERATION |   283K|  2707M|	 |  3017   (1)| 00:00:01 |
+|* 11 |        TABLE ACCESS FULL		| BRUT_USAGER	 | 19755 |    76M|	 |   238   (0)| 00:00:01 |
+|  12 |     SORT AGGREGATE			|		 |     1 |  2015 |	 |	      | 	 |
+|* 13 |      TABLE ACCESS BY INDEX ROWID BATCHED| BRUT_SALLE	 |     1 |  2015 |	 |     2   (0)| 00:00:01 |
+|* 14 |       INDEX RANGE SCAN			| PK_BRUT_SALLE  |     1 |	 |	 |     2   (0)| 00:00:01 |
+------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM<=20)
+   3 - filter(COUNT(DISTINCT "R"."ID_SALLE")= (SELECT COUNT(*) FROM "BRUT_SALLE" "ATTENDUES" WHERE
+	      "ATTENDUES"."ID_LOT"=:B1 AND "ATTENDUES"."ROLE"='site'))
+   5 - access("S"."ID_LOT"="O"."ID_LOT" AND "S"."ID_SALLE"="R"."ID_SALLE")
+   6 - filter("S"."ROLE"='site' AND "S"."ID_LOT"=1)
+   7 - access("A"."ID_LOT"(+)="O"."ID_LOT" AND "A"."ID_ADHERENT"(+)="O"."ID_ADHERENT")
+   8 - access("R"."ID_LOT"="O"."ID_LOT" AND "R"."ID_COURS"="O"."ID_COURS")
+       filter(CASE  WHEN ("R"."NUMERO_LIGNE" IS NULL OR TO_NUMBER("O"."MONTANT" DEFAULT NULL ON
+	      CONVERSION ERROR ,'99999999999999999999D999999999','nls_numeric_characters=''.,''')<0 OR
+	      TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD HH24:MI:SS')>CASE
+	      WHEN (ROWID IS NOT NULL) THEN TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD
+	      HH24:MI:SS') ELSE NULL END ) THEN 0 WHEN (TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'99999999999999999999D999999999','nls_numeric_characters=''.,''')>=0 AND
+	      TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD HH24:MI:SS')<=CASE
+	      WHEN (ROWID IS NOT NULL) THEN TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD
+	      HH24:MI:SS') ELSE NULL END ) THEN 1 ELSE NULL END =1)
+   9 - filter("R"."ID_LOT"=1)
+  10 - filter("O"."STATUT"='CONFIRMEE' AND "O"."ID_LOT"=1)
+  11 - filter("A"."ID_LOT"(+)=1)
+  13 - filter("ATTENDUES"."ROLE"='site')
+  14 - access("ATTENDUES"."ID_LOT"=:B1)
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+
+50 rows selected.
+
+Plan initial Q09
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 1842295296
+
+--------------------------------------------------------------------------------------------------------
+| Id  | Operation		      | Name	       | Rows  | Bytes |TempSpc| Cost (%CPU)| Time     |
+--------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT	      | 	       |    20 | 40560 |       |   455K  (1)| 00:00:18 |
+|*  1 |  COUNT STOPKEY		      | 	       |       |       |       |	    |	       |
+|   2 |   VIEW			      | 	       |   283K|   547M|       |   455K  (1)| 00:00:18 |
+|*  3 |    SORT ORDER BY STOPKEY      | 	       |   283K|   551M|   737M|   455K  (1)| 00:00:18 |
+|*  4 |     VIEW		      | 	       |   283K|   551M|       |   334K  (1)| 00:00:14 |
+|   5 |      WINDOW BUFFER	      | 	       |   283K|  4890M|       |   334K  (1)| 00:00:14 |
+|   6 |       HASH GROUP BY	      | 	       |   283K|  4890M|       |   334K  (1)| 00:00:14 |
+|*  7 |        FILTER		      | 	       |       |       |       |	    |	       |
+|*  8 | 	HASH JOIN RIGHT OUTER | 	       |   283K|  4890M|    91M|   334K  (1)| 00:00:14 |
+|*  9 | 	 TABLE ACCESS FULL    | BRUT_RESSOURCE | 23556 |    90M|       |   272	 (0)| 00:00:01 |
+|* 10 | 	 HASH JOIN RIGHT OUTER| 	       |   283K|  3798M|    76M|   141K  (1)| 00:00:06 |
+|* 11 | 	  TABLE ACCESS FULL   | BRUT_USAGER    | 19755 |    76M|       |   238	 (0)| 00:00:01 |
+|* 12 | 	  TABLE ACCESS FULL   | BRUT_OPERATION |   283K|  2707M|       |  3017	 (1)| 00:00:01 |
+--------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM<=20)
+   3 - filter(ROWNUM<=20)
+   4 - filter("MONTANT">"MOYENNE")
+   7 - filter(CASE  WHEN ("R"."NUMERO_LIGNE" IS NULL OR TO_NUMBER("O"."MONTANT" DEFAULT NULL ON
+	      CONVERSION ERROR ,'99999999999999999999D999999999','nls_numeric_characters=''.,''')<0 OR
+	      TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD
+	      HH24:MI:SS')>CASE  WHEN (ROWID IS NOT NULL) THEN TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON
+	      CONVERSION ERROR ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 0 WHEN
+	      (TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'99999999999999999999D999999999','nls_numeric_characters=''.,''')>=0 AND
+	      TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD
+	      HH24:MI:SS')<=CASE  WHEN (ROWID IS NOT NULL) THEN TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON
+	      CONVERSION ERROR ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 1 ELSE NULL END =1)
+   8 - access("R"."ID_LOT"(+)="O"."ID_LOT" AND "R"."ID_COURS"(+)="O"."ID_COURS")
+   9 - filter("R"."ID_LOT"(+)=1)
+  10 - access("A"."ID_LOT"(+)="O"."ID_LOT" AND "A"."ID_ADHERENT"(+)="O"."ID_ADHERENT")
+  11 - filter("A"."ID_LOT"(+)=1)
+  12 - filter("O"."STATUT"='CONFIRMEE' AND "O"."ID_LOT"=1)
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+
+45 rows selected.
+
+>>> projet_multisite / 06_performance_securite/07_stats_execution.sql
+ID_LOT des statistiques initiales : 
+Session altered.
+
+Elapsed: 00:00:00.00
+Q03 initiale - résultat
+
+no rows selected
+
+Elapsed: 00:00:04.15
+Q03 initiale - plan réel et blocs lus
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID	az2sbchawffwt, child number 0
+-------------------------------------
+SELECT /*+ gather_plan_statistics */ /* L5_Q03_INIT */ cle_personne
+FROM (	   SELECT cle_personne	   FROM v_usagers_source     WHERE
+id_lot =	  1	MINUS	  SELECT cle_personne	  FROM
+v_operations_valides	 WHERE id_lot = 	 1 ) ORDER BY
+cle_personne FETCH FIRST 20 ROWS ONLY
+
+Plan hash value: 1286005938
+
+------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation		     | Name	      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT	     |		      |      1 |	|      0 |00:00:04.14 |   13584 |	|	|	   |
+|*  1 |  COUNT STOPKEY		     |		      |      1 |	|      0 |00:00:04.14 |   13584 |	|	|	   |
+|   2 |   VIEW			     |		      |      1 |  19755 |      0 |00:00:04.14 |   13584 |	|	|	   |
+|*  3 |    SORT ORDER BY STOPKEY     |		      |      1 |  19755 |      0 |00:00:04.14 |   13584 |  1024 |  1024 |	   |
+|   4 |     VIEW		     |		      |      1 |  19755 |      0 |00:00:04.14 |   13584 |	|	|	   |
+|   5 |      MINUS HASH 	     |		      |      1 |	|      0 |00:00:04.14 |   13584 |  2461K|  1407K| 5810K (0)|
+|*  6 |       TABLE ACCESS FULL      | BRUT_USAGER    |      1 |  19755 |  20467 |00:00:00.01 |     854 |	|	|	   |
+|*  7 |       FILTER		     |		      |      1 |	|    364K|00:00:02.40 |   12730 |	|	|	   |
+|*  8 |        HASH JOIN RIGHT OUTER |		      |      1 |    306K|    365K|00:00:00.94 |   12730 |  3425K|  1406K| 7851K (0)|
+|*  9 | 	TABLE ACCESS FULL    | BRUT_RESSOURCE |      1 |  23556 |  28571 |00:00:00.01 |     993 |	|	|	   |
+|* 10 | 	HASH JOIN RIGHT OUTER|		      |      1 |    306K|    365K|00:00:00.66 |   11737 |  2843K|  1339K|   12M (0)|
+|* 11 | 	 TABLE ACCESS FULL   | BRUT_USAGER    |      1 |  19755 |  20467 |00:00:00.01 |     854 |	|	|	   |
+|* 12 | 	 TABLE ACCESS FULL   | BRUT_OPERATION |      1 |    306K|    365K|00:00:00.24 |   10883 |	|	|	   |
+------------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM<=20)
+   3 - filter(ROWNUM<=20)
+   6 - filter("A"."ID_LOT"=1)
+   7 - filter(CASE  WHEN ("R"."NUMERO_LIGNE" IS NULL OR TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'','NLS_NUMERIC_CHARACTERS=''.,''')<0 OR TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS')>CASE	WHEN (ROWID IS NOT NULL) THEN TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 0 WHEN (TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'','NLS_NUMERIC_CHARACTERS=''.,''')>=0 AND TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS')<=CASE  WHEN (ROWID IS NOT NULL) THEN TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 1 ELSE NULL END =1)
+   8 - access("R"."ID_LOT"="O"."ID_LOT" AND "R"."ID_COURS"="O"."ID_COURS")
+   9 - filter("R"."ID_LOT"=1)
+  10 - access("A"."ID_LOT"="O"."ID_LOT" AND "A"."ID_ADHERENT"="O"."ID_ADHERENT")
+  11 - filter("A"."ID_LOT"=1)
+  12 - filter("O"."ID_LOT"=1)
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+
+
+51 rows selected.
+
+Elapsed: 00:00:00.33
+Q04 initiale - résultat
+
+CLE_PERSONNE
+--------------------------------------------------------------------------------
+EMAIL:adam.andre3158@example.org
+EMAIL:adam.benali2275@example.org
+EMAIL:adam.benali2428@example.org
+EMAIL:adam.bernard12171@example.org
+EMAIL:adam.bertrand1269@example.org
+EMAIL:adam.bertrand1408@example.org
+EMAIL:adam.bertrand19216@example.org
+EMAIL:adam.bertrand5617@example.org
+EMAIL:adam.blanc3387@example.org
+EMAIL:adam.bonnet7504@example.org
+EMAIL:adam.bonnet8419@example.org
+EMAIL:adam.chen11931@example.org
+EMAIL:adam.chen1194@example.org
+EMAIL:adam.chen16661@example.org
+EMAIL:adam.chen3452@example.org
+EMAIL:adam.david15801@example.org
+EMAIL:adam.david18696@example.org
+EMAIL:adam.david8570@example.org
+EMAIL:adam.diallo11769@example.org
+EMAIL:adam.diallo13789@example.org
+
+20 rows selected.
+
+Elapsed: 00:00:04.04
+Q04 initiale - plan réel et blocs lus
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID	f6qnm7xtu0gwy, child number 0
+-------------------------------------
+SELECT /*+ gather_plan_statistics */ /* L5_Q04_INIT */ o.cle_personne
+FROM v_operations_valides o JOIN brut_salle s	ON s.id_lot = o.id_lot
+AND s.id_salle = o.id_site  AND s.role = 'site' WHERE o.id_lot =
+  1   AND o.statut = 'CONFIRMEE' GROUP BY o.id_lot, o.cle_personne
+HAVING COUNT(DISTINCT o.id_site) = (	 SELECT COUNT(*)     FROM
+brut_salle attendues	 WHERE attendues.id_lot = o.id_lot	 AND
+attendues.role = 'site' ) ORDER BY o.cle_personne FETCH FIRST 20 ROWS
+ONLY
+
+Plan hash value: 3968297367
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation				| Name		 | Starts | E-Rows | A-Rows |	A-Time	 | Buffers |  OMem |  1Mem | Used-Mem |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT			|		 |	1 |	   |	 20 |00:00:04.01 |   12739 |	   |	   |	      |
+|*  1 |  COUNT STOPKEY				|		 |	1 |	   |	 20 |00:00:04.01 |   12739 |	   |	   |	      |
+|   2 |   VIEW					|		 |	1 |	 1 |	 20 |00:00:04.01 |   12739 |	   |	   |	      |
+|*  3 |    FILTER				|		 |	1 |	   |	 20 |00:00:04.01 |   12739 |	   |	   |	      |
+|   4 |     SORT GROUP BY			|		 |	1 |	 1 |	 76 |00:00:04.01 |   12737 |  5439K|  2753K| 4834K (0)|
+|*  5 |      HASH JOIN RIGHT SEMI		|		 |	1 |   2832 |	336K|00:00:02.02 |   12737 |  1995K|  1995K|  541K (0)|
+|*  6 |       TABLE ACCESS FULL 		| BRUT_SALLE	 |	1 |	 3 |	  3 |00:00:00.01 |	 7 |	   |	   |	      |
+|*  7 |       HASH JOIN OUTER			|		 |	1 |   2832 |	336K|00:00:01.89 |   12730 |	20M|  4399K|   28M (0)|
+|*  8 |        HASH JOIN			|		 |	1 |   2832 |	336K|00:00:01.57 |   11876 |  3537K|  1381K|   13M (0)|
+|*  9 | 	TABLE ACCESS FULL		| BRUT_RESSOURCE |	1 |  23556 |  28571 |00:00:00.01 |     993 |	   |	   |	      |
+|* 10 | 	TABLE ACCESS FULL		| BRUT_OPERATION |	1 |    283K|	336K|00:00:00.10 |   10883 |	   |	   |	      |
+|* 11 |        TABLE ACCESS FULL		| BRUT_USAGER	 |	1 |  19755 |  20467 |00:00:00.02 |     854 |	   |	   |	      |
+|  12 |     SORT AGGREGATE			|		 |	1 |	 1 |	  1 |00:00:00.01 |	 2 |	   |	   |	      |
+|* 13 |      TABLE ACCESS BY INDEX ROWID BATCHED| BRUT_SALLE	 |	1 |	 1 |	  3 |00:00:00.01 |	 2 |	   |	   |	      |
+|* 14 |       INDEX RANGE SCAN			| PK_BRUT_SALLE  |	1 |	 1 |	  4 |00:00:00.01 |	 1 |	   |	   |	      |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM<=20)
+   3 - filter(COUNT(DISTINCT "R"."ID_SALLE")=)
+   5 - access("S"."ID_LOT"="O"."ID_LOT" AND "S"."ID_SALLE"="R"."ID_SALLE")
+   6 - filter(("S"."ROLE"='site' AND "S"."ID_LOT"=1))
+   7 - access("A"."ID_LOT"="O"."ID_LOT" AND "A"."ID_ADHERENT"="O"."ID_ADHERENT")
+   8 - access("R"."ID_LOT"="O"."ID_LOT" AND "R"."ID_COURS"="O"."ID_COURS")
+       filter(CASE  WHEN ("R"."NUMERO_LIGNE" IS NULL OR TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'','NLS_NUMERIC_CHARACTERS=''.,''')<0 OR TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD
+	      HH24:MI:SS')>CASE  WHEN (ROWID IS NOT NULL) THEN TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD HH24:MI:SS')
+	      ELSE NULL END ) THEN 0 WHEN (TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR ,'','NLS_NUMERIC_CHARACTERS=''.,''')>=0 AND
+	      TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD HH24:MI:SS')<=CASE  WHEN (ROWID IS NOT NULL) THEN
+	      TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 1 ELSE NULL END =1)
+   9 - filter("R"."ID_LOT"=1)
+  10 - filter(("O"."STATUT"='CONFIRMEE' AND "O"."ID_LOT"=1))
+  11 - filter("A"."ID_LOT"=1)
+  13 - filter("ATTENDUES"."ROLE"='site')
+  14 - access("ATTENDUES"."ID_LOT"=:B1)
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+
+
+58 rows selected.
+
+Elapsed: 00:00:00.27
+Q09 initiale - résultat
+
+CLE_PERSONNE									 RESERVATIONS	 MONTANT
+-------------------------------------------------------------------------------- ------------ ----------
+EMAIL:amine.nicolas19694@example.org							   30	     229
+EMAIL:ali.silva3062@example.org 							   36	     225
+EMAIL:amine.rousseau4248@example.org							   33	     217
+EMAIL:jules.richard210@example.org							   28	     217
+EMAIL:amine.laurent5277@example.org							   29	     215
+EMAIL:arthur.martinez7377@example.org							   31	     213
+EMAIL:hugo.chen14744@example.org							   33	     212
+EMAIL:anna.lambert20131@example.org							   29	     211
+EMAIL:nina.petit9690@example.org							   32	     211
+EMAIL:lina.durand11266@example.org							   26	     209
+EMAIL:karim.thomas1623@example.org							   31	     208
+EMAIL:louise.silva6705@example.org							   33	     208
+EMAIL:noah.thomas19606@example.org							   33	     207
+EMAIL:ali.haddad5483@example.org							   30	     206
+EMAIL:manon.roussel9243@example.org							   29	     205
+EMAIL:nina.dubois223@example.org							   29	     205
+EMAIL:alice.david9459@example.org							   29	     204
+EMAIL:lucas.blanc17511@example.org							   33	     203
+EMAIL:ismael.chen13086@example.org							   29	     202
+EMAIL:paul.thomas11875@example.org							   28	     201
+
+20 rows selected.
+
+Elapsed: 00:00:03.72
+Q09 initiale - plan réel et blocs lus
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID	0bb6zdy70u0d4, child number 0
+-------------------------------------
+WITH /* L5_Q09_INIT */ depenses AS (	 SELECT cle_personne,
+ COUNT(*) AS reservations,	      SUM(montant) AS montant	  FROM
+v_operations_valides	 WHERE id_lot = 	 1	 AND statut =
+'CONFIRMEE'	GROUP BY cle_personne ), comparaison AS (     SELECT
+d.*,		AVG(montant) OVER () AS moyenne     FROM depenses d )
+SELECT /*+ gather_plan_statistics */	    cle_personne, reservations,
+montant FROM comparaison WHERE montant > moyenne ORDER BY montant DESC,
+cle_personne FETCH FIRST 20 ROWS ONLY
+
+Plan hash value: 1842295296
+
+-------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation		      | Name	       | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT	      | 	       |      1 |	 |     20 |00:00:03.70 |   12730 |	 |	 |	    |
+|*  1 |  COUNT STOPKEY		      | 	       |      1 |	 |     20 |00:00:03.70 |   12730 |	 |	 |	    |
+|   2 |   VIEW			      | 	       |      1 |    283K|     20 |00:00:03.70 |   12730 |	 |	 |	    |
+|*  3 |    SORT ORDER BY STOPKEY      | 	       |      1 |    283K|     20 |00:00:03.70 |   12730 |  6144 |  6144 | 6144  (0)|
+|*  4 |     VIEW		      | 	       |      1 |    283K|   9793 |00:00:03.70 |   12730 |	 |	 |	    |
+|   5 |      WINDOW BUFFER	      | 	       |      1 |    283K|  20416 |00:00:03.70 |   12730 |  1683K|   633K| 1495K (0)|
+|   6 |       HASH GROUP BY	      | 	       |      1 |    283K|  20416 |00:00:03.68 |   12730 |  3016K|  1207K|   66M (0)|
+|*  7 |        FILTER		      | 	       |      1 |	 |    336K|00:00:02.05 |   12730 |	 |	 |	    |
+|*  8 | 	HASH JOIN RIGHT OUTER | 	       |      1 |    283K|    336K|00:00:00.73 |   12730 |  3425K|  1406K| 7843K (0)|
+|*  9 | 	 TABLE ACCESS FULL    | BRUT_RESSOURCE |      1 |  23556 |  28571 |00:00:00.01 |     993 |	 |	 |	    |
+|* 10 | 	 HASH JOIN RIGHT OUTER| 	       |      1 |    283K|    336K|00:00:00.49 |   11737 |  2843K|  1339K|   12M (0)|
+|* 11 | 	  TABLE ACCESS FULL   | BRUT_USAGER    |      1 |  19755 |  20467 |00:00:00.01 |     854 |	 |	 |	    |
+|* 12 | 	  TABLE ACCESS FULL   | BRUT_OPERATION |      1 |    283K|    336K|00:00:00.14 |   10883 |	 |	 |	    |
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM<=20)
+   3 - filter(ROWNUM<=20)
+   4 - filter("MONTANT">"MOYENNE")
+   7 - filter(CASE  WHEN ("R"."NUMERO_LIGNE" IS NULL OR TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'','NLS_NUMERIC_CHARACTERS=''.,''')<0 OR TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS')>CASE	WHEN (ROWID IS NOT NULL) THEN TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 0 WHEN (TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'','NLS_NUMERIC_CHARACTERS=''.,''')>=0 AND TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS')<=CASE  WHEN (ROWID IS NOT NULL) THEN TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 1 ELSE NULL END =1)
+   8 - access("R"."ID_LOT"="O"."ID_LOT" AND "R"."ID_COURS"="O"."ID_COURS")
+   9 - filter("R"."ID_LOT"=1)
+  10 - access("A"."ID_LOT"="O"."ID_LOT" AND "A"."ID_ADHERENT"="O"."ID_ADHERENT")
+  11 - filter("A"."ID_LOT"=1)
+  12 - filter(("O"."STATUT"='CONFIRMEE' AND "O"."ID_LOT"=1))
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+
+
+54 rows selected.
+
+Elapsed: 00:00:00.08
+>>> projet_multisite / 06_performance_securite/03_vue_materialisee.sql
+ID_LOT à vérifier : 
+Session altered.
+
+Elapsed: 00:00:00.00
+Création et chargement de la vue matérialisée
+
+Materialized view created.
+
+Elapsed: 00:00:03.48
+Contrôle du contenu pour le lot choisi
+
+    ID_LOT  PERSONNES RESERVATIONS_CONFIRMEES MONTANT_TOTAL
+---------- ---------- ----------------------- -------------
+	 1	20416		       336092	    2016406
+
+Elapsed: 00:00:00.02
+Comparaison complète avec les agrégats de la source
+
+    ECARTS
+----------
+	 0
+
+Elapsed: 00:00:02.51
+Q09 utilisant la vue matérialisée
+
+CLE_PERSONNE									 RESERVATIONS	 MONTANT
+-------------------------------------------------------------------------------- ------------ ----------
+EMAIL:amine.nicolas19694@example.org							   30	     229
+EMAIL:ali.silva3062@example.org 							   36	     225
+EMAIL:amine.rousseau4248@example.org							   33	     217
+EMAIL:jules.richard210@example.org							   28	     217
+EMAIL:amine.laurent5277@example.org							   29	     215
+EMAIL:arthur.martinez7377@example.org							   31	     213
+EMAIL:hugo.chen14744@example.org							   33	     212
+EMAIL:anna.lambert20131@example.org							   29	     211
+EMAIL:nina.petit9690@example.org							   32	     211
+EMAIL:lina.durand11266@example.org							   26	     209
+EMAIL:karim.thomas1623@example.org							   31	     208
+EMAIL:louise.silva6705@example.org							   33	     208
+EMAIL:noah.thomas19606@example.org							   33	     207
+EMAIL:ali.haddad5483@example.org							   30	     206
+EMAIL:manon.roussel9243@example.org							   29	     205
+EMAIL:nina.dubois223@example.org							   29	     205
+EMAIL:alice.david9459@example.org							   29	     204
+EMAIL:lucas.blanc17511@example.org							   33	     203
+EMAIL:ismael.chen13086@example.org							   29	     202
+EMAIL:paul.thomas11875@example.org							   28	     201
+
+20 rows selected.
+
+Elapsed: 00:00:00.01
+>>> projet_multisite / 06_performance_securite/04_optimisations_indexes.sql
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+>>> projet_multisite / 06_performance_securite/05_mesures_optimisees.sql
+ID_LOT à mesurer : 
+Session altered.
+
+Elapsed: 00:00:00.00
+Q03 - Après indexation
+
+no rows selected
+
+Elapsed: 00:00:02.60
+Q04 - Après indexation
+
+CLE_PERSONNE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EMAIL:adam.andre3158@example.org
+EMAIL:adam.benali2275@example.org
+EMAIL:adam.benali2428@example.org
+EMAIL:adam.bernard12171@example.org
+EMAIL:adam.bertrand1269@example.org
+EMAIL:adam.bertrand1408@example.org
+EMAIL:adam.bertrand19216@example.org
+EMAIL:adam.bertrand5617@example.org
+EMAIL:adam.blanc3387@example.org
+EMAIL:adam.bonnet7504@example.org
+EMAIL:adam.bonnet8419@example.org
+EMAIL:adam.chen11931@example.org
+EMAIL:adam.chen1194@example.org
+EMAIL:adam.chen16661@example.org
+EMAIL:adam.chen3452@example.org
+EMAIL:adam.david15801@example.org
+EMAIL:adam.david18696@example.org
+EMAIL:adam.david8570@example.org
+EMAIL:adam.diallo11769@example.org
+EMAIL:adam.diallo13789@example.org
+
+20 rows selected.
+
+Elapsed: 00:00:05.78
+Q09 - Après vue matérialisée
+
+CLE_PERSONNE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RESERVATIONS	MONTANT
+------------ ----------
+EMAIL:amine.nicolas19694@example.org
+	  30	    229
+
+EMAIL:ali.silva3062@example.org
+	  36	    225
+
+EMAIL:amine.rousseau4248@example.org
+	  33	    217
+
+EMAIL:jules.richard210@example.org
+	  28	    217
+
+EMAIL:amine.laurent5277@example.org
+	  29	    215
+
+EMAIL:arthur.martinez7377@example.org
+	  31	    213
+
+EMAIL:hugo.chen14744@example.org
+	  33	    212
+
+EMAIL:anna.lambert20131@example.org
+	  29	    211
+
+EMAIL:nina.petit9690@example.org
+	  32	    211
+
+EMAIL:lina.durand11266@example.org
+	  26	    209
+
+EMAIL:karim.thomas1623@example.org
+	  31	    208
+
+EMAIL:louise.silva6705@example.org
+	  33	    208
+
+EMAIL:noah.thomas19606@example.org
+	  33	    207
+
+EMAIL:ali.haddad5483@example.org
+	  30	    206
+
+EMAIL:manon.roussel9243@example.org
+	  29	    205
+
+EMAIL:nina.dubois223@example.org
+	  29	    205
+
+EMAIL:alice.david9459@example.org
+	  29	    204
+
+EMAIL:lucas.blanc17511@example.org
+	  33	    203
+
+EMAIL:ismael.chen13086@example.org
+	  29	    202
+
+EMAIL:paul.thomas11875@example.org
+	  28	    201
+
+
+20 rows selected.
+
+Elapsed: 00:00:00.00
+>>> projet_multisite / 06_performance_securite/06_plans_optimises.sql
+ID_LOT des plans optimises : Plan optimisé Q03
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 1286005938
+
+-------------------------------------------------------
+| Id  | Operation		     | Name	      |
+-------------------------------------------------------
+|   0 | SELECT STATEMENT	     |		      |
+|*  1 |  COUNT STOPKEY		     |		      |
+|   2 |   VIEW			     |		      |
+|*  3 |    SORT ORDER BY STOPKEY     |		      |
+|   4 |     VIEW		     |		      |
+|   5 |      MINUS HASH 	     |		      |
+|*  6 |       TABLE ACCESS FULL      | BRUT_USAGER    |
+|*  7 |       FILTER		     |		      |
+|*  8 |        HASH JOIN RIGHT OUTER |		      |
+|*  9 | 	TABLE ACCESS FULL    | BRUT_RESSOURCE |
+|* 10 | 	HASH JOIN RIGHT OUTER|		      |
+|* 11 | 	 TABLE ACCESS FULL   | BRUT_USAGER    |
+|* 12 | 	 TABLE ACCESS FULL   | BRUT_OPERATION |
+-------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM<=20)
+   3 - filter(ROWNUM<=20)
+   6 - filter("A"."ID_LOT"=1)
+   7 - filter(CASE  WHEN ("R"."NUMERO_LIGNE" IS NULL OR
+	      TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'99999999999999999999D999999999','nls_numeric_characters=''.,''')<0 OR
+	      TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS')>CASE	WHEN (ROWID IS NOT NULL) THEN
+	      TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 0 WHEN
+	      (TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'99999999999999999999D999999999','nls_numeric_characters=''.,''')>=0
+	      AND TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION
+	      ERROR ,'FXYYYY-MM-DD HH24:MI:SS')<=CASE  WHEN (ROWID IS NOT NULL) THEN
+	      TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 1 ELSE NULL END =1)
+   8 - access("R"."ID_LOT"(+)="O"."ID_LOT" AND
+	      "R"."ID_COURS"(+)="O"."ID_COURS")
+   9 - filter("R"."ID_LOT"(+)=1)
+  10 - access("A"."ID_LOT"(+)="O"."ID_LOT" AND
+	      "A"."ID_ADHERENT"(+)="O"."ID_ADHERENT")
+  11 - filter("A"."ID_LOT"(+)=1)
+  12 - filter("O"."ID_LOT"=1)
+
+46 rows selected.
+
+Plan optimisé Q04
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 647242264
+
+-------------------------------------------------------------------------
+| Id  | Operation				 | Name 		|
+-------------------------------------------------------------------------
+|   0 | SELECT STATEMENT			 |			|
+|*  1 |  COUNT STOPKEY				 |			|
+|   2 |   VIEW					 |			|
+|*  3 |    FILTER				 |			|
+|   4 |     SORT GROUP BY			 |			|
+|   5 |      NESTED LOOPS OUTER 		 |			|
+|   6 |       NESTED LOOPS SEMI 		 |			|
+|*  7 |        HASH JOIN			 |			|
+|*  8 | 	TABLE ACCESS FULL		 | BRUT_RESSOURCE	|
+|*  9 | 	TABLE ACCESS FULL		 | BRUT_OPERATION	|
+|* 10 |        INDEX RANGE SCAN 		 | IX_BS_LOT_SALLE_ROLE |
+|  11 |       TABLE ACCESS BY INDEX ROWID BATCHED| BRUT_USAGER		|
+|* 12 |        INDEX RANGE SCAN 		 | IX_BU_LOT_ADHERENT	|
+|  13 |     SORT AGGREGATE			 |			|
+|* 14 |      INDEX RANGE SCAN			 | IX_BS_LOT_SALLE_ROLE |
+-------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM<=20)
+   3 - filter(COUNT(DISTINCT "R"."ID_SALLE")= (SELECT COUNT(*) FROM
+	      "BRUT_SALLE" "ATTENDUES" WHERE "ATTENDUES"."ID_LOT"=:B1 AND
+	      "ATTENDUES"."ROLE"='site'))
+   7 - access("R"."ID_LOT"="O"."ID_LOT" AND
+	      "R"."ID_COURS"="O"."ID_COURS")
+       filter(CASE  WHEN ("R"."NUMERO_LIGNE" IS NULL OR
+	      TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'99999999999999999999D999999999','nls_numeric_characters=''.,''')<0 OR
+	      TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS')>CASE	WHEN (ROWID IS NOT NULL) THEN
+	      TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 0 WHEN
+	      (TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'99999999999999999999D999999999','nls_numeric_characters=''.,''')>=0
+	      AND TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION
+	      ERROR ,'FXYYYY-MM-DD HH24:MI:SS')<=CASE  WHEN (ROWID IS NOT NULL) THEN
+	      TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 1 ELSE NULL END =1)
+   8 - filter("R"."ID_LOT"=1)
+   9 - filter("O"."STATUT"='CONFIRMEE' AND "O"."ID_LOT"=1)
+  10 - access("S"."ID_LOT"=1 AND "S"."ID_SALLE"="R"."ID_SALLE" AND
+	      "S"."ROLE"='site')
+  12 - access("A"."ID_LOT"(+)=1 AND
+	      "A"."ID_ADHERENT"(+)="O"."ID_ADHERENT")
+  14 - access("ATTENDUES"."ID_LOT"=:B1 AND "ATTENDUES"."ROLE"='site')
+       filter("ATTENDUES"."ROLE"='site')
+
+52 rows selected.
+
+Plan optimisé Q09
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 2305141120
+
+------------------------------------------------------------
+| Id  | Operation		  | Name		   |
+------------------------------------------------------------
+|   0 | SELECT STATEMENT	  |			   |
+|*  1 |  COUNT STOPKEY		  |			   |
+|   2 |   VIEW			  |			   |
+|*  3 |    SORT ORDER BY STOPKEY  |			   |
+|*  4 |     MAT_VIEW ACCESS FULL  | MV_DEPENSES_CONFIRMEES |
+|   5 |      SORT AGGREGATE	  |			   |
+|*  6 |       MAT_VIEW ACCESS FULL| MV_DEPENSES_CONFIRMEES |
+------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM<=20)
+   3 - filter(ROWNUM<=20)
+   4 - filter("ID_LOT"=1 AND "MONTANT"> (SELECT
+	      SUM("MONTANT")/COUNT("MONTANT") FROM "MV_DEPENSES_CONFIRMEES"
+	      "MV_DEPENSES_CONFIRMEES" WHERE "ID_LOT"=1))
+   6 - filter("ID_LOT"=1)
+
+23 rows selected.
+
+>>> projet_multisite / 06_performance_securite/08_stats_optimises.sql
+ID_LOT des statistiques optimisées : 
+Session altered.
+
+Elapsed: 00:00:00.00
+Q03 après indexation - résultat
+
+no rows selected
+
+Elapsed: 00:00:03.07
+Q03 après indexation - plan réel et blocs lus
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID	af9h66zdz0t8m, child number 0
+-------------------------------------
+SELECT /*+ gather_plan_statistics */ /* L5_Q03_OPT */ cle_personne FROM
+(     SELECT cle_personne     FROM v_usagers_source	WHERE id_lot =
+	1     MINUS	SELECT cle_personne	FROM
+v_operations_valides	 WHERE id_lot = 	 1 ) ORDER BY
+cle_personne FETCH FIRST 20 ROWS ONLY
+
+Plan hash value: 1286005938
+
+------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation		     | Name	      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT	     |		      |      1 |	|      0 |00:00:03.06 |   13584 |	|	|	   |
+|*  1 |  COUNT STOPKEY		     |		      |      1 |	|      0 |00:00:03.06 |   13584 |	|	|	   |
+|   2 |   VIEW			     |		      |      1 |  19755 |      0 |00:00:03.06 |   13584 |	|	|	   |
+|*  3 |    SORT ORDER BY STOPKEY     |		      |      1 |  19755 |      0 |00:00:03.06 |   13584 |  1024 |  1024 |	   |
+|   4 |     VIEW		     |		      |      1 |  19755 |      0 |00:00:03.06 |   13584 |	|	|	   |
+|   5 |      MINUS HASH 	     |		      |      1 |	|      0 |00:00:03.06 |   13584 |  2461K|  1407K| 5794K (0)|
+|*  6 |       TABLE ACCESS FULL      | BRUT_USAGER    |      1 |  19755 |  20467 |00:00:00.01 |     854 |	|	|	   |
+|*  7 |       FILTER		     |		      |      1 |	|    364K|00:00:01.71 |   12730 |	|	|	   |
+|*  8 |        HASH JOIN RIGHT OUTER |		      |      1 |    306K|    365K|00:00:00.68 |   12730 |  3425K|  1406K| 7852K (0)|
+|*  9 | 	TABLE ACCESS FULL    | BRUT_RESSOURCE |      1 |  23556 |  28571 |00:00:00.01 |     993 |	|	|	   |
+|* 10 | 	HASH JOIN RIGHT OUTER|		      |      1 |    306K|    365K|00:00:00.47 |   11737 |  2843K|  1339K|   12M (0)|
+|* 11 | 	 TABLE ACCESS FULL   | BRUT_USAGER    |      1 |  19755 |  20467 |00:00:00.01 |     854 |	|	|	   |
+|* 12 | 	 TABLE ACCESS FULL   | BRUT_OPERATION |      1 |    306K|    365K|00:00:00.14 |   10883 |	|	|	   |
+------------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM<=20)
+   3 - filter(ROWNUM<=20)
+   6 - filter("A"."ID_LOT"=1)
+   7 - filter(CASE  WHEN ("R"."NUMERO_LIGNE" IS NULL OR TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'','NLS_NUMERIC_CHARACTERS=''.,''')<0 OR TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS')>CASE	WHEN (ROWID IS NOT NULL) THEN TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 0 WHEN (TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'','NLS_NUMERIC_CHARACTERS=''.,''')>=0 AND TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS')<=CASE  WHEN (ROWID IS NOT NULL) THEN TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 1 ELSE NULL END =1)
+   8 - access("R"."ID_LOT"="O"."ID_LOT" AND "R"."ID_COURS"="O"."ID_COURS")
+   9 - filter("R"."ID_LOT"=1)
+  10 - access("A"."ID_LOT"="O"."ID_LOT" AND "A"."ID_ADHERENT"="O"."ID_ADHERENT")
+  11 - filter("A"."ID_LOT"=1)
+  12 - filter("O"."ID_LOT"=1)
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+
+
+51 rows selected.
+
+Elapsed: 00:00:00.13
+Q04 après indexation - résultat
+
+CLE_PERSONNE
+--------------------------------------------------------------------------------
+EMAIL:adam.andre3158@example.org
+EMAIL:adam.benali2275@example.org
+EMAIL:adam.benali2428@example.org
+EMAIL:adam.bernard12171@example.org
+EMAIL:adam.bertrand1269@example.org
+EMAIL:adam.bertrand1408@example.org
+EMAIL:adam.bertrand19216@example.org
+EMAIL:adam.bertrand5617@example.org
+EMAIL:adam.blanc3387@example.org
+EMAIL:adam.bonnet7504@example.org
+EMAIL:adam.bonnet8419@example.org
+EMAIL:adam.chen11931@example.org
+EMAIL:adam.chen1194@example.org
+EMAIL:adam.chen16661@example.org
+EMAIL:adam.chen3452@example.org
+EMAIL:adam.david15801@example.org
+EMAIL:adam.david18696@example.org
+EMAIL:adam.david8570@example.org
+EMAIL:adam.diallo11769@example.org
+EMAIL:adam.diallo13789@example.org
+
+20 rows selected.
+
+Elapsed: 00:00:08.41
+Q04 après indexation - plan réel et blocs lus
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID	60rdmucqn7ssh, child number 0
+-------------------------------------
+SELECT /*+ gather_plan_statistics */ /* L5_Q04_OPT */ o.cle_personne
+FROM v_operations_valides o JOIN brut_salle s	ON s.id_lot = o.id_lot
+AND s.id_salle = o.id_site  AND s.role = 'site' WHERE o.id_lot =
+  1   AND o.statut = 'CONFIRMEE' GROUP BY o.id_lot, o.cle_personne
+HAVING COUNT(DISTINCT o.id_site) = (	 SELECT COUNT(*)     FROM
+brut_salle attendues	 WHERE attendues.id_lot = o.id_lot	 AND
+attendues.role = 'site' ) ORDER BY o.cle_personne FETCH FIRST 20 ROWS
+ONLY
+
+Plan hash value: 647242264
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation				 | Name 		| Starts | E-Rows | A-Rows |   A-Time	| Buffers |  OMem |  1Mem | Used-Mem |
+------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT			 |			|      1 |	  |	20 |00:00:08.38 |     679K|	  |	  |	     |
+|*  1 |  COUNT STOPKEY				 |			|      1 |	  |	20 |00:00:08.38 |     679K|	  |	  |	     |
+|   2 |   VIEW					 |			|      1 |	1 |	20 |00:00:08.38 |     679K|	  |	  |	     |
+|*  3 |    FILTER				 |			|      1 |	  |	20 |00:00:08.38 |     679K|	  |	  |	     |
+|   4 |     SORT GROUP BY			 |			|      1 |	1 |	76 |00:00:08.38 |     679K|  5368K|  2738K| 4771K (0)|
+|   5 |      NESTED LOOPS OUTER 		 |			|      1 |   2832 |    336K|00:00:04.95 |     679K|	  |	  |	     |
+|   6 |       NESTED LOOPS SEMI 		 |			|      1 |   2832 |    336K|00:00:02.34 |   11878 |	  |	  |	     |
+|*  7 |        HASH JOIN			 |			|      1 |   2832 |    336K|00:00:02.17 |   11876 |  3537K|  1381K|   13M (0)|
+|*  8 | 	TABLE ACCESS FULL		 | BRUT_RESSOURCE	|      1 |  23556 |  28571 |00:00:00.01 |     993 |	  |	  |	     |
+|*  9 | 	TABLE ACCESS FULL		 | BRUT_OPERATION	|      1 |    283K|    336K|00:00:00.28 |   10883 |	  |	  |	     |
+|* 10 |        INDEX RANGE SCAN 		 | IX_BS_LOT_SALLE_ROLE |      3 |	1 |	 3 |00:00:00.01 |	2 |	  |	  |	     |
+|  11 |       TABLE ACCESS BY INDEX ROWID BATCHED| BRUT_USAGER		|    336K|	1 |    336K|00:00:02.30 |     667K|	  |	  |	     |
+|* 12 |        INDEX RANGE SCAN 		 | IX_BU_LOT_ADHERENT	|    336K|	1 |    336K|00:00:01.21 |     337K|	  |	  |	     |
+|  13 |     SORT AGGREGATE			 |			|      1 |	1 |	 1 |00:00:00.01 |	1 |	  |	  |	     |
+|* 14 |      INDEX RANGE SCAN			 | IX_BS_LOT_SALLE_ROLE |      1 |	1 |	 3 |00:00:00.01 |	1 |	  |	  |	     |
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM<=20)
+   3 - filter(COUNT(DISTINCT "R"."ID_SALLE")=)
+   7 - access("R"."ID_LOT"="O"."ID_LOT" AND "R"."ID_COURS"="O"."ID_COURS")
+       filter(CASE  WHEN ("R"."NUMERO_LIGNE" IS NULL OR TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR
+	      ,'','NLS_NUMERIC_CHARACTERS=''.,''')<0 OR TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD
+	      HH24:MI:SS')>CASE  WHEN (ROWID IS NOT NULL) THEN TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD HH24:MI:SS') ELSE
+	      NULL END ) THEN 0 WHEN (TO_NUMBER("O"."MONTANT" DEFAULT NULL ON CONVERSION ERROR ,'','NLS_NUMERIC_CHARACTERS=''.,''')>=0 AND
+	      TO_TIMESTAMP("O"."DATE_RESERVATION" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD HH24:MI:SS')<=CASE  WHEN (ROWID IS NOT NULL) THEN
+	      TO_TIMESTAMP("R"."DEBUT" DEFAULT NULL ON CONVERSION ERROR ,'FXYYYY-MM-DD HH24:MI:SS') ELSE NULL END ) THEN 1 ELSE NULL END =1)
+   8 - filter("R"."ID_LOT"=1)
+   9 - filter(("O"."STATUT"='CONFIRMEE' AND "O"."ID_LOT"=1))
+  10 - access("S"."ID_LOT"=1 AND "S"."ID_SALLE"="R"."ID_SALLE" AND "S"."ROLE"='site')
+  12 - access("A"."ID_LOT"=1 AND "A"."ID_ADHERENT"="O"."ID_ADHERENT")
+  14 - access("ATTENDUES"."ID_LOT"=:B1 AND "ATTENDUES"."ROLE"='site')
+       filter("ATTENDUES"."ROLE"='site')
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+
+
+56 rows selected.
+
+Elapsed: 00:00:00.14
+Q09 après vue matérialisée - résultat
+
+CLE_PERSONNE									 RESERVATIONS	 MONTANT
+-------------------------------------------------------------------------------- ------------ ----------
+EMAIL:amine.nicolas19694@example.org							   30	     229
+EMAIL:ali.silva3062@example.org 							   36	     225
+EMAIL:amine.rousseau4248@example.org							   33	     217
+EMAIL:jules.richard210@example.org							   28	     217
+EMAIL:amine.laurent5277@example.org							   29	     215
+EMAIL:arthur.martinez7377@example.org							   31	     213
+EMAIL:hugo.chen14744@example.org							   33	     212
+EMAIL:anna.lambert20131@example.org							   29	     211
+EMAIL:nina.petit9690@example.org							   32	     211
+EMAIL:lina.durand11266@example.org							   26	     209
+EMAIL:karim.thomas1623@example.org							   31	     208
+EMAIL:louise.silva6705@example.org							   33	     208
+EMAIL:noah.thomas19606@example.org							   33	     207
+EMAIL:ali.haddad5483@example.org							   30	     206
+EMAIL:manon.roussel9243@example.org							   29	     205
+EMAIL:nina.dubois223@example.org							   29	     205
+EMAIL:alice.david9459@example.org							   29	     204
+EMAIL:lucas.blanc17511@example.org							   33	     203
+EMAIL:ismael.chen13086@example.org							   29	     202
+EMAIL:paul.thomas11875@example.org							   28	     201
+
+20 rows selected.
+
+Elapsed: 00:00:00.01
+Q09 après vue matérialisée - plan réel et blocs lus
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID	gytj11254bawg, child number 0
+-------------------------------------
+SELECT /*+ gather_plan_statistics */ /* L5_Q09_OPT */
+cle_personne, reservations, montant FROM mv_depenses_confirmees WHERE
+id_lot =	  1   AND montant > (	    SELECT AVG(montant)
+FROM mv_depenses_confirmees	  WHERE id_lot =	  1   ) ORDER
+BY montant DESC, cle_personne FETCH FIRST 20 ROWS ONLY
+
+Plan hash value: 2305141120
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation		  | Name		   | Starts | E-Rows | A-Rows |   A-Time   | Buffers |	OMem |	1Mem | Used-Mem |
+-----------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT	  |			   |	  1 |	     |	   20 |00:00:00.01 |	 288 |	     |	     |		|
+|*  1 |  COUNT STOPKEY		  |			   |	  1 |	     |	   20 |00:00:00.01 |	 288 |	     |	     |		|
+|   2 |   VIEW			  |			   |	  1 |	1021 |	   20 |00:00:00.01 |	 288 |	     |	     |		|
+|*  3 |    SORT ORDER BY STOPKEY  |			   |	  1 |	1021 |	   20 |00:00:00.01 |	 288 |	6144 |	6144 | 6144  (0)|
+|*  4 |     MAT_VIEW ACCESS FULL  | MV_DEPENSES_CONFIRMEES |	  1 |	1021 |	 9793 |00:00:00.01 |	 288 |	     |	     |		|
+|   5 |      SORT AGGREGATE	  |			   |	  1 |	   1 |	    1 |00:00:00.01 |	 144 |	     |	     |		|
+|*  6 |       MAT_VIEW ACCESS FULL| MV_DEPENSES_CONFIRMEES |	  1 |  20416 |	20416 |00:00:00.01 |	 144 |	     |	     |		|
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM<=20)
+   3 - filter(ROWNUM<=20)
+   4 - filter(("ID_LOT"=1 AND "MONTANT">))
+   6 - filter("ID_LOT"=1)
+
+
+30 rows selected.
+
+Elapsed: 00:00:00.06
+>>> projet_multisite / 06_performance_securite/09_securite_roles_vues.sql
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+View created.
+
+
+View created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+Objets créés
+
+OBJECT_NAME
+--------------------------------------------------------------------------------
+STATUS
+-------
+V_STATS_RESERVATIONS_SEC
+VALID
+
+V_USAGERS_EMAIL_MASQUE
+VALID
+
+
+Droits accordés au rôle
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+ROLE_LECTURE_STATS
+V_STATS_RESERVATIONS_SEC
+SELECT
+
+ROLE_LECTURE_STATS
+V_USAGERS_EMAIL_MASQUE
+SELECT
+
+GRANTEE
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+PRIVILEGE
+----------------------------------------
+
+
+
+Session altered.
+
+
+Session altered.
+
+
+Audit policy created.
+
+
+Audit succeeded.
+
+
+POLICY_NAME
+--------------------------------------------------------------------------------
+ENABLED_OPTION
+---------------
+ENTITY_NAME
+--------------------------------------------------------------------------------
+ENTITY_ SUC FAI
+------- --- ---
+L5_AUDIT_LECTURE
+BY USER
+L5_LECTURE
+USER	YES YES
+
+
+>>> l5_lecture / 06_performance_securite/10_verifier_securite.sql
+ID_LOT à vérifier : 
+PL/SQL procedure successfully completed.
+
+Identité du compte de test
+
+COMPTE		     CONTENEUR
+-------------------- --------------------
+L5_LECTURE	     FREEPDB1
+
+Rôles actifs
+
+ROLE
+------------------------------
+ROLE_LECTURE_STATS
+
+Accès autorisé aux statistiques sans identité personnelle
+
+    ID_LOT
+----------
+ID_SITE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+CATEGORIE	     OPERATIONS_VALIDES RESERVATIONS_CONFIRMEES RESERVATIONS_ANNULEES PLACES_CONFIRMEES CHIFFRE_AFFAIRES_CONFIRME
+-------------------- ------------------ ----------------------- --------------------- ----------------- -------------------------
+	 1
+2
+boxe				  16079 		  14867 		 1212		  14867 		    87805
+
+	 1
+2
+cross-training			  15926 		  14722 		 1204		  14722 		    88658
+
+	 1
+2
+natation			  16801 		  15538 		 1263		  15538 		    93749
+
+	 1
+2
+pilates 			  16620 		  15315 		 1305		  15315 		    93065
+
+	 1
+2
+yoga				  16231 		  14990 		 1241		  14990 		    89354
+
+	 1
+3
+boxe				  23908 		  22048 		 1860		  22048 		   131746
+
+	 1
+3
+cross-training			  22847 		  21047 		 1800		  21047 		   127790
+
+	 1
+3
+natation			  22599 		  20817 		 1782		  20817 		   125305
+
+	 1
+3
+pilates 			  22792 		  21024 		 1768		  21024 		   124507
+
+	 1
+3
+yoga				  23534 		  21698 		 1836		  21698 		   130465
+
+	 1
+4
+boxe				  33440 		  30819 		 2621		  30819 		   184458
+
+	 1
+4
+cross-training			  33432 		  30831 		 2601		  30831 		   185804
+
+	 1
+4
+natation			  33609 		  30898 		 2711		  30898 		   183913
+
+	 1
+4
+pilates 			  32674 		  30193 		 2481		  30193 		   181441
+
+	 1
+4
+yoga				  34024 		  31285 		 2739		  31285 		   188346
+
+
+15 rows selected.
+
+Vérification des totaux visibles
+
+OPERATIONS_VALIDES CONFIRMEES CHIFFRE_AFFAIRES
+------------------ ---------- ----------------
+	    364516     336092	       2016406
+
+Accès autorisé aux emails masqués
+
+NUMERO_LIGNE EMAIL_MASQUE
+------------ ---------------
+	   1 ***@***
+	   2 ***@***
+	   3 ***@***
+	   4 ***@***
+	   5 ***@***
+	   6 ***@***
+	   7 ***@***
+	   8 ***@***
+	   9 ***@***
+	  10 ***@***
+
+10 rows selected.
+
+Vérification du masquage sur toutes les lignes du lot
+
+LIGNES_VISIBLES VALEURS_NON_MASQUEES
+--------------- --------------------
+	  20467 		   0
+
+Vérification des accès directs interdits
+REFUS CONFIRME : PROJET_MULTISITE.BRUT_USAGER ; ORA-00942: table or view "PROJET_MULTISITE"."BRUT_USAGER" does not exist
+REFUS CONFIRME : PROJET_MULTISITE.USAGER ; ORA-00942: table or view "PROJET_MULTISITE"."USAGER" does not exist
+REFUS CONFIRME : PROJET_MULTISITE.V_USAGERS_SOURCE ; ORA-00942: table or view "PROJET_MULTISITE"."V_USAGERS_SOURCE" does not exist
+REFUS CONFIRME : PROJET_MULTISITE.MV_DEPENSES_CONFIRMEES ; ORA-00942: table or view "PROJET_MULTISITE"."MV_DEPENSES_CONFIRMEES" does not exist
+
+PL/SQL procedure successfully completed.
+

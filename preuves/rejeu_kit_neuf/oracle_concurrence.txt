@@ -1,0 +1,106 @@
+PREPARATION OK : deux cours multisites, capacité 1 chacun.
+
+PL/SQL procedure successfully completed.
+
+
+ID_RESSOURCE	ID_SITE   CAPACITE PLACES_OCCUPEES
+------------ ---------- ---------- ---------------
+   900000001	      2 	 1		 0
+   900000002	      3 	 1		 0
+
+Scénario 06_concurrence_sans_verrou.sql
+SESSION A
+Session de test (A ou B) : Session A : cours 900000001, places visibles=0, capacité=1
+Session A : cours 900000002, places visibles=0, capacité=1
+Session A : groupe inséré, transaction NON VALIDEE.
+
+PL/SQL procedure successfully completed.
+
+
+Commit complete.
+
+SESSION B
+Session de test (A ou B) : Session B : cours 900000001, places visibles=0, capacité=1
+Session B : cours 900000002, places visibles=0, capacité=1
+Session B : groupe inséré, transaction NON VALIDEE.
+
+PL/SQL procedure successfully completed.
+
+
+Commit complete.
+
+
+ID_RESSOURCE	 PLACES
+------------ ----------
+   900000001	      2
+   900000002	      2
+
+
+OPERATIONS_B
+------------
+	   0
+
+
+4 rows deleted.
+
+
+2 rows deleted.
+
+
+Commit complete.
+
+
+ID_RESSOURCE   CAPACITE PLACES_OCCUPEES
+------------ ---------- ---------------
+   900000001	      1 	      0
+   900000002	      1 	      0
+
+Scénario 08_concurrence_avec_verrou.sql
+SESSION A
+Session de test (A ou B) : Session A : groupe inséré, transaction NON VALIDEE.
+Durée de l'appel : .07 secondes.
+
+PL/SQL procedure successfully completed.
+
+
+Commit complete.
+
+SESSION B
+Session de test (A ou B) : Session B : refus attendu : ORA-20107: La capacité du cours serait dépassée ; le
+groupe est refusé.
+Durée de l'appel : 3.96 secondes.
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+ID_RESSOURCE	 PLACES
+------------ ----------
+   900000001	      1
+   900000002	      1
+
+
+OPERATIONS_B
+------------
+	   0
+
+
+2 rows deleted.
+
+
+1 row deleted.
+
+
+2 rows deleted.
+
+
+Commit complete.
+
+
+TABLE_NAM     LIGNES
+--------- ----------
+RESSOURCE      28571
+OPERATION     364516
+

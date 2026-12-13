@@ -1,0 +1,15 @@
+SQL> SELECT TO_CHAR(
+           TRUNC(CAST(date_reservation AS DATE)),
+           'YYYY-MM-DD'
+       ) AS c4_jour,
+       COUNT(*) AS operations
+FROM v_operations_valides
+WHERE id_lot = 1
+GROUP BY TRUNC(CAST(date_reservation AS DATE))
+ORDER BY operations DESC,
+         TRUNC(CAST(date_reservation AS DATE))
+FETCH FIRST 1 ROW ONLY;
+
+C4_JOUR    OPERATIONS
+---------- ----------
+2026-01-11	15885

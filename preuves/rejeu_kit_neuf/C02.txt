@@ -1,0 +1,11 @@
+SQL> SELECT COUNT(*) AS c2_operations_invalides,
+       SUM(ressource_absente) AS ressources_absentes,
+       SUM(montant_negatif) AS montants_negatifs,
+       SUM(date_tardive) AS reservations_tardives
+FROM v_operations_validation
+WHERE id_lot = 1
+  AND est_valide = 0;
+
+C2_OPERATIONS_INVALIDES RESSOURCES_ABSENTES MONTANTS_NEGATIFS RESERVATIONS_TARDIVES
+----------------------- ------------------- ----------------- ---------------------
+		    553 		378		   59			116

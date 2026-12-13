@@ -87,7 +87,7 @@ Preuves : [bilan CSV](../../preuves/L6_distribution/mongodb/bilan_csv.json),
 [requêtes et plans MongoDB](../../preuves/L6_distribution/mongodb/mongodb_verification.txt),
 [comparaison de contenu](../../preuves/L6_distribution/mongodb/comparaison_contenu.txt),
 [sessions Redis](../../preuves/L7_nosql/redis_sessions.txt).
-Les captures montrant les commandes et résultats restent à réaliser pour le rapport.
+Le rapport reprend les sorties du rejeu sous forme de fiches illustrées pour la [panne MongoDB](../../preuves/rejeu_kit_neuf/L6_mongodb.png) et les [sessions Redis](../../preuves/rejeu_kit_neuf/L7_redis.png).
 
 ## Panne et reprise MongoDB
 
