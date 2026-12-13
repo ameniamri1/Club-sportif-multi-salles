@@ -10,6 +10,7 @@ Write-Output "Test panne MongoDB UTC : $([DateTime]::UtcNow.ToString('o'))"
 $etatInitial = & docker inspect g08-mongo-shard1 --format '{{.State.Running}}'
 if ($LASTEXITCODE -ne 0 -or $etatInitial -ne 'true') { throw 'Le shard doit etre actif au depart.' }
 Invoke-Docker -Commande @('cp', (Join-Path $racineProjet 'nosql/mongodb/03_panne.js'), 'g08-mongos:/tmp/g08-panne.js')
+Invoke-Docker -Commande @('cp', (Join-Path $racineProjet 'nosql/mongodb/02_verifier.js'), 'g08-mongos:/tmp/g08-verifier.js')
 Invoke-Docker -Commande @('exec', 'g08-mongos', 'mongosh', '--quiet', '--file', '/tmp/g08-verifier.js')
 try {
     Invoke-Docker -Commande @('stop', 'g08-mongo-shard1')
