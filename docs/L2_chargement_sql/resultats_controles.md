@@ -28,4 +28,4 @@ Le site retenu pour C5, C6 et C8 est celui du cours, pas le site de rattachement
 
 Les 38 cours en sur-réservation de C7 restent dans les données. Le dépassement de capacité ne rend pas leurs réservations invalides au sens de RG13. Pour C9, les places sont additionnées sur les réservations à la fois valides et confirmées.
 
-La sortie texte conserve les résultats de l'exécution. Les captures à joindre au rapport doivent également montrer la requête, son résultat et la connexion ; elles restent à ajouter dans `preuves/controles_C1_C9/`.
+Les neuf [captures SQL Developer du lot 6](../../preuves/controles_C1_C9/) montrent chacune la requête, son résultat et la connexion Projet Multisite. L’annexe A du rapport donne les requêtes en texte. Les captures A1 à A9 figurent en annexe B et sont référencées dans le tableau du rapport.
