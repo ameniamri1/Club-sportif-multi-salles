@@ -1,0 +1,15 @@
+SQL> SELECT categorie,
+       SUM(nb_places) AS c9_places_confirmees
+FROM v_operations_valides
+WHERE id_lot = 1
+  AND statut = 'CONFIRMEE'
+GROUP BY categorie
+ORDER BY categorie;
+
+CATEGORIE		 C9_PLACES_CONFIRMEES
+------------------------ --------------------
+boxe					67734
+cross-training				66600
+natation				67253
+pilates 				66532
+yoga					67973

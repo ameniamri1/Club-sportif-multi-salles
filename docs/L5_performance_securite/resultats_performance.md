@@ -74,6 +74,8 @@ Cette série décrit l’état corrigé. Une mesure initiale sans les index ajou
 
 ## Preuves
 
+Le 13 décembre 2026, le rejeu sur un kit neuf a produit les trois plans réels dans les deux états. Un passage supplémentaire après optimisation a relevé les compteurs `V$SQL` pour des curseurs exécutés une fois. Les lectures physiques étaient de **0 bloc** pour Q03, Q04 et Q09 dans ce passage avec cache sollicité. Les buffers cumulés étaient respectivement de 14 309, 679 318 et 342. Ces compteurs de curseur sont distincts des valeurs affichées à la racine du plan. La forte hausse de buffers de Q04 dans le rejeu justifie de revoir l’indexation de cette requête. [Plans du rejeu](../../preuves/rejeu_kit_neuf/oracle_l5.txt) et [compteurs du passage supplémentaire](../../preuves/rejeu_kit_neuf/oracle_l5_lectures.txt).
+
 Captures disponibles dans le dépôt :
 
 - [L5_stats_initiales_passage_2.png](../../preuves/L5_stats_initiales_passage_2.png)

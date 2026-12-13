@@ -1,0 +1,121 @@
+>>> system / e2/01_creer_comptes.sql
+Apres autorisation et test de saisie, taper CREER_E2 : 
+PL/SQL procedure successfully completed.
+
+Secret L6_PARIS : 
+User created.
+
+
+Grant succeeded.
+
+Secret L6_VILLEURBANNE : 
+User created.
+
+
+Grant succeeded.
+
+Secret L6_VENISSIEUX : 
+User created.
+
+
+Grant succeeded.
+
+Secret L6_LYON : 
+User created.
+
+
+Grant succeeded.
+
+Preparation terminee : ouvrir une nouvelle feuille pour les preuves SELECT.
+>>> system / ./01_fragmenter.sql
+Schéma métier source [PROJET_MULTISITE] : 
+PL/SQL procedure successfully completed.
+
+>>> l6_paris / ./02_liens_et_vues.sql
+Adresse Oracle vue du serveur [//localhost:1521/FREEPDB1] : Secret L6_VILLEURBANNE : 
+Database link created.
+
+Secret L6_VENISSIEUX : 
+Database link created.
+
+Secret L6_LYON : 
+Database link created.
+
+
+View created.
+
+
+View created.
+
+>>> l6_paris / ./03_verifier_distribution.sql
+
+   ID_SITE RESSOURCES
+---------- ----------
+	 2	 6318
+	 3	 9042
+	 4	13211
+
+
+   ID_SITE OPERATIONS IDS_DISTINCTS
+---------- ---------- -------------
+	 2	81657	      81657
+	 3     115680	     115680
+	 4     167179	     167179
+
+
+TOTAL_OPERATIONS TOTAL_DISTINCT
+---------------- --------------
+	  364516	 364516
+
+
+OPERATIONS_LYON
+---------------
+	 167179
+
+>>> system / ./04_simuler_panne.sql
+
+Revoke succeeded.
+
+>>> l6_paris / ./03_verifier_distribution.sql
+SELECT id_site, COUNT(*) AS ressources FROM v_ressources_globales GROUP BY id_site ORDER BY id_site
+                                            *
+ERROR at line 1:
+ORA-01045: Login denied. User L6_VILLEURBANNE does not have CREATE SESSION privilege.
+ORA-02063: preceding line from L6_VILLEURBANNE
+Help: https://docs.oracle.com/error-help/db/ora-01045/
+
+
+
+OPERATIONS_LYON
+---------------
+	 167179
+
+>>> system / ./05_retablir_site.sql
+
+Grant succeeded.
+
+>>> l6_paris / ./03_verifier_distribution.sql
+
+   ID_SITE RESSOURCES
+---------- ----------
+	 2	 6318
+	 3	 9042
+	 4	13211
+
+
+   ID_SITE OPERATIONS IDS_DISTINCTS
+---------- ---------- -------------
+	 2	81657	      81657
+	 3     115680	     115680
+	 4     167179	     167179
+
+
+TOTAL_OPERATIONS TOTAL_DISTINCT
+---------------- --------------
+	  364516	 364516
+
+
+OPERATIONS_LYON
+---------------
+	 167179
+

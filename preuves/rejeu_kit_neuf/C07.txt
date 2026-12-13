@@ -1,0 +1,19 @@
+SQL> WITH occupation AS (
+    SELECT id_lot,
+           id_cours,
+           SUM(nb_places) AS places_confirmees
+    FROM v_operations_valides
+    WHERE id_lot = 1
+      AND statut = 'CONFIRMEE'
+    GROUP BY id_lot, id_cours
+)
+SELECT COUNT(*) AS c7_ressources_surchargees
+FROM occupation o
+JOIN v_ressources_source r
+  ON r.id_lot = o.id_lot
+ AND r.id_cours = o.id_cours
+WHERE o.places_confirmees > r.capacite;
+
+C7_RESSOURCES_SURCHARGEES
+-------------------------
+		       38

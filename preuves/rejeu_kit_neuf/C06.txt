@@ -1,0 +1,12 @@
+SQL> SELECT COUNT(*) AS c6_personnes_multisites
+FROM (
+    SELECT cle_personne
+    FROM v_operations_valides
+    WHERE id_lot = 1
+    GROUP BY cle_personne
+    HAVING COUNT(DISTINCT id_site) >= 2
+);
+
+C6_PERSONNES_MULTISITES
+-----------------------
+		  12258

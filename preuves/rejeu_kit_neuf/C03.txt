@@ -1,0 +1,8 @@
+SQL> SELECT COUNT(*) AS c3_confirmees
+FROM v_operations_valides
+WHERE id_lot = 1
+  AND statut = 'CONFIRMEE';
+
+C3_CONFIRMEES
+-------------
+       336092

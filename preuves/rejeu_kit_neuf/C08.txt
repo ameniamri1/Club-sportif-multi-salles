@@ -1,0 +1,13 @@
+SQL> SELECT COUNT(*) AS c8_groupes_multisites
+FROM (
+    SELECT id_groupe
+    FROM v_operations_valides
+    WHERE id_lot = 1
+      AND id_groupe IS NOT NULL
+    GROUP BY id_groupe
+    HAVING COUNT(DISTINCT id_site) >= 2
+);
+
+C8_GROUPES_MULTISITES
+---------------------
+		 1958
