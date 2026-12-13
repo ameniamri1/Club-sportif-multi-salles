@@ -107,14 +107,17 @@ executer '/ as sysdba' 06_performance_securite/09b_audit_unifie.sql
 lecture=$(sed -n 's/^CREATE USER l5_lecture IDENTIFIED BY "\([^"]*\)";.*/\1/p' 06_performance_securite/00_preparer_acces.sql)
 executer "l5_lecture/$lecture@$service" 06_performance_securite/10_verifier_securite.sql "$lot"
 
-# SQL*Plus exige un terminal pour HIDE. Ces copies sont confinées au conteneur.
+# SQL*Plus exige un terminal pour HIDE. Écrire les copies dans un dossier
+# temporaire accessible au compte Oracle, à côté du répertoire SQL en lecture seule.
+scripts_l6=$(mktemp -d)
+trap 'rm -rf -- "$scripts_l6"' EXIT
 for script in 06_distribution/e2/01_creer_comptes.sql 06_distribution/02_liens_et_vues.sql; do
-    sed -E 's/ HIDE[[:space:]]*$//' "$script" > "${script%.sql}_auto.sql"
+    sed -E 's/ HIDE[[:space:]]*$//' "$script" > "$scripts_l6/${script##*/}"
 done
 paris="l6_paris/${secret}Pa@$service"
-executer "$system" 06_distribution/e2/01_creer_comptes_auto.sql CREER_E2 "${secret}Pa" "${secret}Vi" "${secret}Ve" "${secret}Ly"
+executer "$system" "../${scripts_l6##*/}/01_creer_comptes.sql" CREER_E2 "${secret}Pa" "${secret}Vi" "${secret}Ve" "${secret}Ly"
 executer "$system" 06_distribution/01_fragmenter.sql PROJET_MULTISITE
-executer "$paris" 06_distribution/02_liens_et_vues_auto.sql "$service" "${secret}Vi" "${secret}Ve" "${secret}Ly"
+executer "$paris" "../${scripts_l6##*/}/02_liens_et_vues.sql" "$service" "${secret}Vi" "${secret}Ve" "${secret}Ly"
 executer "$paris" 06_distribution/03_verifier_distribution.sql
 executer "$system" 06_distribution/04_simuler_panne.sql
 if panne=$(executer "$paris" 06_distribution/03_verifier_distribution.sql); then
